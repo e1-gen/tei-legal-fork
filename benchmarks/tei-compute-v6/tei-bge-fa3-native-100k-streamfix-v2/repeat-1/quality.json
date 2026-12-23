@@ -1,0 +1,14 @@
+{
+  "dimension": 1024,
+  "finite": true,
+  "norm_max": 1.0006996393203735,
+  "norm_mean": 0.9999994039535522,
+  "norm_min": 0.9992736577987671,
+  "receipt_sha256": "9863b2fc875629167ca1df44ccdd7916211ec56114bf5655885e1b7dc93f8a41",
+  "rowmap_sha256": "2d6993ed9563617c7ff714bfd706e0d7d6f59d2dbd3231177e5337ea4d26eeeb",
+  "rows": 100000,
+  "sample_rows": 10000,
+  "schema": "tei-native-writer-quality-v1",
+  "unique_stable_ids": 100000,
+  "vectors_sha256": "8e94aac5eb515d1fde7f6681fb5ac6406e150a2edfd8a3deb7a4a66a7c59dc3a"
+}

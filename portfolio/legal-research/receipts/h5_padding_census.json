@@ -1,0 +1,87 @@
+{
+  "schema": "tei-h5-padding-census-v1",
+  "task": "TEI-18",
+  "source": {
+    "url": "https://huggingface.co/datasets/common-pile/caselaw_access_project/resolve/3c2cb5080b3a16a04d8d8d07b28eaec7c1ba7a90/cap_00000.jsonl.gz",
+    "revision": "3c2cb5080b3a16a04d8d8d07b28eaec7c1ba7a90",
+    "compressed_bytes_received": 64555893,
+    "compressed_prefix_sha256": "14f4fefbbd700677ca8ff6fff7a698e2df177a8cb549437efc77295dd0d253cb",
+    "documents_used": 11536,
+    "documents_streamed": 12500
+  },
+  "corpus": {
+    "path": "benchmarks/padding-h5-20261026/census-100k.jsonl",
+    "rows": 100000,
+    "sha256": "15d5dffea34c34606848a8a347861f4d1e1092411879f3620795a167cdb09309",
+    "prefix_10k_verified": true,
+    "prefix_10k": {
+      "chunks": 86345,
+      "teacher_sha": "631f1fc90e81072b60d3d121eeaa1e1cd4175ba5a372d44d7b9b43068292dd4d",
+      "candidate_sha": "fc73af8bc68530e6e5c321a511fb55a2fb399f9f06ec160e82a987957f79d3c3"
+    },
+    "chunks_total_before_cut": 100748,
+    "cases_before_cut_per_case_max": 261
+  },
+  "batch_rule": "queue.rs padded greedy, arrival order vs length-sorted, max_batch_tokens=98304, no max_batch_requests",
+  "length_semantics": "tokenizers Rust-core (== TEI runtime), add_special_tokens=True per encode_input",
+  "chunking_semantics": "transformers AutoTokenizer (TEI-15 recipe, byte-verified)",
+  "bge": {
+    "tokenizer": "bge-m3",
+    "rows": 100000,
+    "useful_tokens": 45527122,
+    "min_len": 4,
+    "max_len": 484,
+    "mean_len": 455.27122,
+    "median_len": 483.0,
+    "p50": 483.0,
+    "p95": 484.0,
+    "p99": 484.0,
+    "baseline": {
+      "padded_tokens": 48400000,
+      "batches": 493,
+      "rows_per_batch": 202.83975659229208,
+      "waste_frac": 0.05935698347107438
+    },
+    "bucketed": {
+      "padded_tokens": 45662698,
+      "batches": 466,
+      "rows_per_batch": 214.59227467811158,
+      "waste_frac": 0.0029690755460835888
+    },
+    "removable_frac_of_padded": 0.056555826446280995,
+    "predicted_compute_speedup": 1.0599461293329624
+  },
+  "e5": {
+    "tokenizer": "multilingual-e5-small+passage-prefix",
+    "rows": 100000,
+    "useful_tokens": 45727122,
+    "min_len": 6,
+    "max_len": 486,
+    "mean_len": 457.27122,
+    "median_len": 485.0,
+    "p50": 485.0,
+    "p95": 486.0,
+    "p99": 486.0,
+    "baseline": {
+      "padded_tokens": 48600000,
+      "batches": 496,
+      "rows_per_batch": 201.61290322580646,
+      "waste_frac": 0.059112716049382716
+    },
+    "bucketed": {
+      "padded_tokens": 45861012,
+      "batches": 468,
+      "rows_per_batch": 213.67521367521368,
+      "waste_frac": 0.0029194732990192192
+    },
+    "removable_frac_of_padded": 0.05635777777777778,
+    "predicted_compute_speedup": 1.05972367116539
+  },
+  "gate": {
+    "waste_bar": 0.05,
+    "pass": true
+  },
+  "script_sha256": "049a583ed253b19a2e7fb38c5e31dd7f50cfd1fa0b5ebc6839e2e36199779580",
+  "download_seconds": 3.5511611339752562,
+  "prepare_seconds": 533.0811634740094
+}

@@ -1,0 +1,14 @@
+[package]
+name = "candle-flash-attn3"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+
+[dependencies]
+candle = { workspace = true }
+half = { workspace = true }
+
+[build-dependencies]
+cc = "1"
+

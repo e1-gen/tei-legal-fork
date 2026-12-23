@@ -1,0 +1,11 @@
+{
+  "binary": "/workspace/src/text-embeddings-inference-v1.9.3-binary-f16/target/release/text-embeddings-router",
+  "binary_bytes": 216134848,
+  "binary_sha256": "6eff1188e2792fb22d61a5e4e29c865e148f80de54702c6653585762477bf1fd",
+  "elapsed_seconds": 213,
+  "ended_at_utc": "2026-08-26T05:01:57Z",
+  "schema": "mybase-tei-fp8-hopper-build-v3-deterministic",
+  "scope": "BGE-M3 H100 FA2 plus native cuBLASLt E4M3 linears",
+  "started_at_utc": "2026-08-26T04:58:24Z",
+  "tei_upstream": "06670157fb6c1523482219bdb2d1660277d38088"
+}

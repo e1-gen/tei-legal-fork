@@ -1,0 +1,53 @@
+   Compiling candle-fp8-linear v1.9.3 (/workspace/src/text-embeddings-inference-v1.9.3-bge-device-norm/backends/candle-fp8-linear)
+warning: variable does not need to be mutable
+  --> backends/candle-fp8-linear/src/lib.rs:50:13
+   |
+50 |         let mut data = unsafe { device.alloc::<u8>(rows * cols) }.w()?;
+   |             ----^^^^
+   |             |
+   |             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> backends/candle-fp8-linear/src/lib.rs:51:13
+   |
+51 |         let mut scale = unsafe { device.alloc::<f32>(1) }.w()?;
+   |             ----^^^^^
+   |             |
+   |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> backends/candle-fp8-linear/src/lib.rs:52:13
+   |
+52 |         let mut amax = unsafe { device.alloc::<u32>(1) }.w()?;
+   |             ----^^^^
+   |             |
+   |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> backends/candle-fp8-linear/src/lib.rs:94:13
+   |
+94 |         let mut output = unsafe { device.alloc::<f16>(m * n) }.w()?;
+   |             ----^^^^^^
+   |             |
+   |             help: remove this `mut`
+
+warning: field `device` is never read
+  --> backends/candle-fp8-linear/src/lib.rs:31:5
+   |
+26 | pub struct Fp8Weight {
+   |            --------- field in this struct
+...
+31 |     device: candle::CudaDevice,
+   |     ^^^^^^
+   |
+   = note: `Fp8Weight` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling text-embeddings-backend-candle v1.9.3 (/workspace/src/text-embeddings-inference-v1.9.3-bge-device-norm/backends/candle)
+warning: `candle-fp8-linear` (lib) generated 5 warnings (run `cargo fix --lib -p candle-fp8-linear` to apply 4 suggestions)
+   Compiling text-embeddings-backend v1.9.3 (/workspace/src/text-embeddings-inference-v1.9.3-bge-device-norm/backends)
+   Compiling text-embeddings-core v1.9.3 (/workspace/src/text-embeddings-inference-v1.9.3-bge-device-norm/core)
+   Compiling text-embeddings-router v1.9.3 (/workspace/src/text-embeddings-inference-v1.9.3-bge-device-norm/router)
+    Finished `release` profile [optimized] target(s) in 3m 30s

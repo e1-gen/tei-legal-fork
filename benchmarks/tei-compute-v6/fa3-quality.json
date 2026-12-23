@@ -1,0 +1,13 @@
+{
+  "cosine_mean": 0.9999999403953552,
+  "cosine_min": 0.9999997615814209,
+  "dtype": "float16",
+  "finite": true,
+  "head_dim": 64,
+  "heads": 16,
+  "max_absolute_error": 0.00048828125,
+  "mean_absolute_error": 7.769390322209802e-06,
+  "rows": 44,
+  "schema": "mybase-flash-attn3-bge-quality-v1",
+  "tokens": 4688
+}

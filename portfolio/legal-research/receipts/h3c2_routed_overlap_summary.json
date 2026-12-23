@@ -1,0 +1,20 @@
+{
+  "rows": 86359,
+  "corpus_rows": 86345,
+  "probe_rows": 14,
+  "split": {
+    "threshold": 256,
+    "shorts": 5359,
+    "longs": 81000
+  },
+  "medians": {
+    "true_text_prepare_native": 24.210271510000048,
+    "routed_overlap_wall": 29.753092453000022,
+    "routed_serial_sum": 24.366398134999923
+  },
+  "min_cosine_all_runs": 0.9999943375587463,
+  "max_abs_all_runs": 0.0006095990538597107,
+  "criterion": "median routed_overlap wall (incl 2 loads) vs median true_text prep+native (excl load): < 1.05x = kill, else pass",
+  "criterion_ratio": 0.8137060558745016,
+  "verdict": "KILL (ratio 0.81371 < 1.05)"
+}

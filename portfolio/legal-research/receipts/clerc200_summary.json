@@ -1,0 +1,203 @@
+{
+  "schema": "tei7-us-legal-relevance-summary-v1",
+  "kind": "adapted_CLERC200_citation_retrieval_not_official_CLERC_score",
+  "query_count": 200,
+  "document_count": 521,
+  "chunk_count": 8707,
+  "models": {
+    "bge-m3": {
+      "dimension": 1024,
+      "pooling": "explicit --pooling cls"
+    },
+    "multilingual-e5-small": {
+      "dimension": 384,
+      "pooling": "explicit --pooling mean"
+    }
+  },
+  "results": {
+    "bge-m3": {
+      "recall_at_1": 0.3078333333333333,
+      "recall_at_5": 0.7258095238095238,
+      "recall_at_10": 0.7999404761904763,
+      "recall_at_20": 0.8649166666666668,
+      "ndcg_at_10": 0.736214171921869,
+      "mrr": 0.8106740433796884
+    },
+    "multilingual-e5-small": {
+      "recall_at_1": 0.30038095238095236,
+      "recall_at_5": 0.7202738095238095,
+      "recall_at_10": 0.7905,
+      "recall_at_20": 0.8322499999999999,
+      "ndcg_at_10": 0.7304849727454829,
+      "mrr": 0.804235311855137
+    }
+  },
+  "paired_bootstrap": {
+    "seed": 20261023,
+    "resamples": 10000,
+    "metrics": {
+      "recall_at_1": {
+        "bge_mean": 0.3078333333333333,
+        "bge_ci95": [
+          0.2794979166666666,
+          0.33616874999999996
+        ],
+        "e5_mean": 0.30038095238095236,
+        "e5_ci95": [
+          0.27189255952380953,
+          0.32876190476190476
+        ],
+        "e5_minus_bge": -0.0074523809523809525,
+        "e5_minus_bge_ci95": [
+          -0.03310744047619048,
+          0.01856071428571427
+        ],
+        "fraction_resamples_e5_gt_bge": 0.2859,
+        "queries_e5_gt_bge": 16,
+        "queries_e5_lt_bge": 20,
+        "queries_tied": 164
+      },
+      "recall_at_5": {
+        "bge_mean": 0.7258095238095238,
+        "bge_ci95": [
+          0.6798205357142857,
+          0.7703333333333333
+        ],
+        "e5_mean": 0.7202738095238095,
+        "e5_ci95": [
+          0.67425,
+          0.7648818452380953
+        ],
+        "e5_minus_bge": -0.005535714285714286,
+        "e5_minus_bge_ci95": [
+          -0.046121130952380955,
+          0.034249999999999996
+        ],
+        "fraction_resamples_e5_gt_bge": 0.3924,
+        "queries_e5_gt_bge": 34,
+        "queries_e5_lt_bge": 34,
+        "queries_tied": 132
+      },
+      "recall_at_10": {
+        "bge_mean": 0.7999404761904763,
+        "bge_ci95": [
+          0.7553565476190477,
+          0.8416666666666666
+        ],
+        "e5_mean": 0.7905,
+        "e5_ci95": [
+          0.7489166666666668,
+          0.8315020833333333
+        ],
+        "e5_minus_bge": -0.00944047619047619,
+        "e5_minus_bge_ci95": [
+          -0.04783392857142857,
+          0.028668749999999965
+        ],
+        "fraction_resamples_e5_gt_bge": 0.3127,
+        "queries_e5_gt_bge": 26,
+        "queries_e5_lt_bge": 30,
+        "queries_tied": 144
+      },
+      "recall_at_20": {
+        "bge_mean": 0.8649166666666668,
+        "bge_ci95": [
+          0.82625,
+          0.9000874999999998
+        ],
+        "e5_mean": 0.8322499999999999,
+        "e5_ci95": [
+          0.7945,
+          0.8695854166666666
+        ],
+        "e5_minus_bge": -0.03266666666666667,
+        "e5_minus_bge_ci95": [
+          -0.06591666666666667,
+          0.0006666666666666665
+        ],
+        "fraction_resamples_e5_gt_bge": 0.0275,
+        "queries_e5_gt_bge": 20,
+        "queries_e5_lt_bge": 29,
+        "queries_tied": 151
+      },
+      "ndcg_at_10": {
+        "bge_mean": 0.736214171921869,
+        "bge_ci95": [
+          0.6925444208986772,
+          0.7788721421439171
+        ],
+        "e5_mean": 0.7304849727454829,
+        "e5_ci95": [
+          0.6878413763395346,
+          0.7729989091715566
+        ],
+        "e5_minus_bge": -0.0057291991763861235,
+        "e5_minus_bge_ci95": [
+          -0.039605697346746946,
+          0.028424426024615566
+        ],
+        "fraction_resamples_e5_gt_bge": 0.3724,
+        "queries_e5_gt_bge": 60,
+        "queries_e5_lt_bge": 69,
+        "queries_tied": 71
+      },
+      "mrr": {
+        "bge_mean": 0.8106740433796884,
+        "bge_ci95": [
+          0.7633788224661431,
+          0.8567141751495102
+        ],
+        "e5_mean": 0.804235311855137,
+        "e5_ci95": [
+          0.7567962693128267,
+          0.8511670650563643
+        ],
+        "e5_minus_bge": -0.006438731524551331,
+        "e5_minus_bge_ci95": [
+          -0.04927132648789798,
+          0.03668766002455532
+        ],
+        "fraction_resamples_e5_gt_bge": 0.3806,
+        "queries_e5_gt_bge": 32,
+        "queries_e5_lt_bge": 30,
+        "queries_tied": 138
+      }
+    }
+  },
+  "artifacts": {
+    "queries_sha256": "a493be9e775fce524cea9af8a6d5955ae647d2005681ca602c05d07d5729391d",
+    "documents_sha256": "743cdde4fd41a1f9cd9c977ebc65e600c80701ab41558190582faa045323fba9",
+    "labels_sha256": "bad1e1aebdc0c44c6778becffcd6821b19c84916ca92f3bcd50d5fd86cffce61",
+    "chunks_common_sha256": "4f11e62f64acffd181d726bcb529f95e30f08c62d175b824995b38c09de9ce55",
+    "inputs": {
+      "bge-m3": {
+        "path": "bge-m3.jsonl",
+        "sha256": "4f11e62f64acffd181d726bcb529f95e30f08c62d175b824995b38c09de9ce55",
+        "query_prefix": "",
+        "passage_prefix": ""
+      },
+      "multilingual-e5-small": {
+        "path": "multilingual-e5-small.jsonl",
+        "sha256": "e70bc78d61ec46217dc03acbb4b3b62014b18f62262dcbe31777af47412d42ae",
+        "query_prefix": "query: ",
+        "passage_prefix": "passage: "
+      }
+    },
+    "tokenizer_sha256": {
+      "bge-m3": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "multilingual-e5-small": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    }
+  },
+  "binary_sha256": "3290fa711228e56c2518461a307d875ae2b27db972f58931c84959aa77a5e1ae",
+  "implementation": {
+    "gate_script_sha256": "6e3d5c5cafc30596da81baec71510b8e0a79bf23221da19ad7eaaf4f3002cb26",
+    "tokenizer_contract": "exact tokenizer.json backend (same file TEI loads)",
+    "embedding": "native TEI text path, float16, FA2, no truncation"
+  },
+  "caveats": [
+    "Reduced candidate pool from cited cases in 200 generation rows; NOT the official whole-corpus CLERC score.",
+    "Query is an annotated citation-analysis paragraph with exact target citation strings masked; case names and quotations may remain.",
+    "Other cited cases are distractors, not curated hard negatives; annotation omissions are possible.",
+    "Chunking is common 470-token no-overlap for both models, not BGE's native 8192 window."
+  ]
+}

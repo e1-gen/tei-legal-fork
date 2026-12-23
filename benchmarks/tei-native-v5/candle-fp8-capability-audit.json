@@ -1,0 +1,19 @@
+{
+  "audited_at_utc": "2026-08-26T03:38:00Z",
+  "latest_candle_commit": "81f247a8985e0b5b6c7c7c5b35c07dc685e005e9",
+  "latest_candle_version": "0.11.0",
+  "pinned_candle_commit": "6381023982251959a2c9bab7378b3013304e192b",
+  "pinned_candle_cublaslt_version": "0.0.1",
+  "schema": "mybase-tei-candle-fp8-capability-audit-v1",
+  "checks": {
+    "latest_candle_f8e4m3_allocation_cast_copy": true,
+    "latest_candle_f8e4m3_cuda_matmul": false,
+    "latest_candle_complete_fp8_bert_forward": false,
+    "pinned_candle_cublaslt_bf16": true,
+    "pinned_candle_cublaslt_f16": true,
+    "pinned_candle_cublaslt_f32": true,
+    "pinned_candle_cublaslt_f8e4m3": false,
+    "tei_linear_already_uses_fused_cublaslt": true
+  },
+  "verdict": "dependency upgrade alone cannot provide native FP8 BGE-M3; implement an FP8-capable mixed-precision linear backend or use a validated alternate runtime behind the TEI contract"
+}

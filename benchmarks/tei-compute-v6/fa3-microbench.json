@@ -1,0 +1,93 @@
+{
+  "cuda": "13.2",
+  "dtype": "float16",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "limitation": "attention-only targeted bottleneck test; acceptance requires TEI-integrated 100k end-to-end and retrieval gates",
+  "profiles": [
+    {
+      "attention_tokens_per_second": 114855058.85777152,
+      "batch": 1024,
+      "estimated_24_layer_seconds": 0.013878013000488281,
+      "head_dim": 64,
+      "heads": 16,
+      "max_length": 96,
+      "median_milliseconds_per_layer": 0.5782505416870117,
+      "milliseconds_per_layer": [
+        0.5728947067260742,
+        0.5699385452270508,
+        0.5782505416870117,
+        0.5798492813110352,
+        0.5799103927612305
+      ],
+      "min_length": 32,
+      "name": "short",
+      "output_norm_mean": 1.5212355852127075,
+      "total_tokens": 66415
+    },
+    {
+      "attention_tokens_per_second": 234239984.78688127,
+      "batch": 512,
+      "estimated_24_layer_seconds": 0.007626025085449219,
+      "head_dim": 64,
+      "heads": 16,
+      "max_length": 192,
+      "median_milliseconds_per_layer": 0.3177510452270508,
+      "milliseconds_per_layer": [
+        0.3145564842224121,
+        0.31399391174316404,
+        0.3177510452270508,
+        0.31990848541259764,
+        0.32431583404541015
+      ],
+      "min_length": 97,
+      "name": "medium",
+      "output_norm_mean": 1.0526304244995117,
+      "total_tokens": 74430
+    },
+    {
+      "attention_tokens_per_second": 151638656.5758439,
+      "batch": 256,
+      "estimated_24_layer_seconds": 0.011502344055175782,
+      "head_dim": 64,
+      "heads": 16,
+      "max_length": 384,
+      "median_milliseconds_per_layer": 0.47926433563232423,
+      "milliseconds_per_layer": [
+        0.4775164794921875,
+        0.48832096099853517,
+        0.47375873565673826,
+        0.47926433563232423,
+        0.48786144256591796
+      ],
+      "min_length": 193,
+      "name": "long",
+      "output_norm_mean": 0.7629409432411194,
+      "total_tokens": 72675
+    },
+    {
+      "attention_tokens_per_second": 115780935.37995109,
+      "batch": 128,
+      "estimated_24_layer_seconds": 0.01548047607421875,
+      "head_dim": 64,
+      "heads": 16,
+      "max_length": 768,
+      "median_milliseconds_per_layer": 0.6450198364257812,
+      "milliseconds_per_layer": [
+        0.6450198364257812,
+        0.6574015808105469,
+        0.6443414306640625,
+        0.6419542694091797,
+        0.6672710418701172
+      ],
+      "min_length": 385,
+      "name": "very_long",
+      "output_norm_mean": 0.5371638536453247,
+      "total_tokens": 74681
+    }
+  ],
+  "schema": "mybase-flash-attn3-bge-microbench-v1",
+  "torch": "2.13.0+cu132",
+  "upstream_commit": "0251105a2fb19d2957484b7f023cd8c115286ced",
+  "wall_seconds": 2.6625338289886713,
+  "wheel_sha256": "da94b9ba49b18788686443d6b70ffedb2041d5e83f63d88ac8bd8785e33ab6af"
+}

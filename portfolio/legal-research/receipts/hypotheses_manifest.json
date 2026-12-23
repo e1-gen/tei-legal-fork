@@ -1,0 +1,122 @@
+{
+  "schema": "tei-legal-hypotheses-manifest-v1",
+  "generated_at": "2026-11-30T20:25:00+01:00",
+  "total_hypotheses": 11,
+  "summary": {
+    "pass_count": 3,
+    "kill_count": 5,
+    "inconclusive_count": 3
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "Knowledge Distillation (BGE-M3 → E5-small)",
+      "verdict": "KILL",
+      "metric": "Recall@10 degradation",
+      "value": "-6.4 pp (79.05% → 72.65%)",
+      "gate": "Delta >= -0.5 pp",
+      "source_receipt": "portfolio/legal-research/receipts/h1_distill_results.json",
+      "summary": "Distilled student lost legal precision on nuanced statutory queries. Model distillation rejected in favor of native-writer inference pipelining."
+    },
+    {
+      "id": "H2",
+      "name": "Domain-Specific BPE-32k (Small Train)",
+      "verdict": "CEILING",
+      "metric": "Heldout token reduction",
+      "value": "48.82% (TRAIN 56.06%)",
+      "gate": ">= 50.0% reduction",
+      "source_receipt": "portfolio/legal-research/receipts/h2_h2b_bpe_receipt.json",
+      "summary": "Trained on 200 ECLI:NL documents. In-sample overfitted by ~7 pp; heldout fell short of 50% target. Legal citations 100% intact (0 UNK)."
+    },
+    {
+      "id": "H2b",
+      "name": "Domain-Specific BPE-32k (Big Train 2500 docs)",
+      "verdict": "CEILING",
+      "metric": "Heldout token reduction",
+      "value": "47.15% (TRAIN 47.91%)",
+      "gate": ">= 50.0% reduction",
+      "source_receipt": "portfolio/legal-research/receipts/h2_h2b_bpe_receipt.json",
+      "summary": "Expanded training set to 2,500 docs. Overfitting gap vanished (0.76 pp), but proved theoretical BPE-only ceiling is 47-48% without structural chunking."
+    },
+    {
+      "id": "H3",
+      "name": "Pre-encoded Binary Shard Files",
+      "verdict": "KILL",
+      "metric": "Native writer speedup",
+      "value": "1.0398× (1.04×)",
+      "gate": ">= 1.10× speedup",
+      "source_receipt": "portfolio/legal-research/receipts/h3_preencoded_summary.json",
+      "summary": "Pre-tokenized binary files saved disk decode but GPU kernel launch and PCIe transfer dominated wall time, yielding only +3.98% gain."
+    },
+    {
+      "id": "H3a",
+      "name": "Streaming Prep + Native Execution Overlap",
+      "verdict": "PASS",
+      "metric": "Wall-clock speedup",
+      "value": "1.623× (42.58s → 26.23s)",
+      "gate": ">= 1.10× speedup",
+      "source_receipt": "portfolio/legal-research/receipts/h3a_overlap_summary.json",
+      "summary": "Overlapping next-batch CPU tokenization/prep with current-batch GPU kernel execution eliminated pipeline bubbles and yielded 1.623× throughput."
+    },
+    {
+      "id": "H3c",
+      "name": "Dynamic Routing by Sequence Length",
+      "verdict": "KILL",
+      "metric": "Throughput ratio",
+      "value": "0.906× (-9.4% slowdown)",
+      "gate": ">= 1.05× speedup",
+      "source_receipt": "portfolio/legal-research/receipts/h3c_routing_summary.json",
+      "summary": "Routing chunks by token length incurred synchronization and scheduling latency penalties exceeding any GEMM padding reduction."
+    },
+    {
+      "id": "H3c2",
+      "name": "Routed Overlap Pipeline",
+      "verdict": "KILL",
+      "metric": "Throughput ratio",
+      "value": "0.814× (-18.6% slowdown)",
+      "gate": ">= 1.10× speedup",
+      "source_receipt": "portfolio/legal-research/receipts/h3c2_routed_overlap_summary.json",
+      "summary": "Combining length routing with asynchronous worker queues exacerbated queue contention and memory churn on GPU streams."
+    },
+    {
+      "id": "H4/H4d",
+      "name": "Fused GeGLU Kernel (CUTLASS)",
+      "verdict": "PASS",
+      "metric": "Forward speedup & Recall delta",
+      "value": "1.775× (13.00s → 7.32s), Recall@10 delta: 0.00 pp",
+      "gate": ">= 1.15× speedup, Recall delta >= -0.5 pp",
+      "source_receipt": "portfolio/legal-research/receipts/h4d_quality_summary.json",
+      "summary": "Fused gated linear unit kernel delivered 1.775× native writer speedup (12.998s → 7.322s; kernel 1.58×) with bit-level retrieval parity (Recall@10 81.50% vs 81.50%, 0.00 pp delta across 200 CLERC queries)."
+    },
+    {
+      "id": "H4c",
+      "name": "Batch-1 Latency Parity (Fused GeGLU)",
+      "verdict": "INCONCLUSIVE",
+      "metric": "Median p50 / p95 speedup",
+      "value": "p50: 1.105×, p95: 1.126×",
+      "gate": "p95 <= 1.02× stock (latency neutrality)",
+      "source_receipt": "portfolio/legal-research/receipts/h4c_latency_summary.json",
+      "summary": "While median speedup was positive (+10.5%), small batches exhibited variance due to launch overhead and kernel warmup, falling short of strict stability bar."
+    },
+    {
+      "id": "H5",
+      "name": "Padding Census & Bucketed Micro-Batching",
+      "verdict": "KILL",
+      "metric": "Throughput speedup",
+      "value": "1.0031× (3858 → 3870 ch/s)",
+      "gate": ">= 1.05× speedup",
+      "source_receipt": "portfolio/legal-research/receipts/h5_padding_summary.json",
+      "summary": "In legal document chunking, 90.7% of chunks naturally occupy the 385-512 token bucket. Bucketing overhead neutralized negligible padding reduction."
+    },
+    {
+      "id": "H6.1",
+      "name": "Pre-chunked Mapping Index",
+      "verdict": "PASS",
+      "metric": "Chunk mapping speedup",
+      "value": "1.618×",
+      "gate": ">= 1.20× speedup",
+      "source_receipt": "portfolio/legal-research/receipts/h6_1_chunkmap_summary.json",
+      "summary": "Pre-computing chunk boundaries and token offset maps removed Python CPU bottlenecks during multi-worker streaming ingestion."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "bf16": {
+    "mrr_at_10": 0.7104194444444445,
+    "ndcg_at_10": 0.7454854016929223,
+    "recall_at_1": 0.632,
+    "recall_at_10": 0.854
+  },
+  "corpus_rows": 100000,
+  "fp8": {
+    "mrr_at_10": 0.7117801587301588,
+    "ndcg_at_10": 0.7467121638607526,
+    "recall_at_1": 0.634,
+    "recall_at_10": 0.855
+  },
+  "fp8_query_cosine_mean": 0.9973214864730835,
+  "fp8_query_cosine_min": 0.995481014251709,
+  "input_sha256": [
+    "195a2f72b0c3d6a212791048fea5f8f234ed3e518f2412a46e1ec33776bd0d1b",
+    "a8605b3f726e2c9106f5c9db8b2b08d9d264c68fca82405421788ea47c726488"
+  ],
+  "limitation": "title-to-own-abstract self retrieval; not a substitute for curated relevance judgments",
+  "queries": 1000,
+  "schema": "mybase-self-retrieval-quality-v1",
+  "tei": {
+    "mrr_at_10": 0.7113420634920635,
+    "ndcg_at_10": 0.7464377962810295,
+    "recall_at_1": 0.632,
+    "recall_at_10": 0.855
+  },
+  "tei_vectors_sha256": "eaea1fec6e0403d60f38d0d1ff122aaadc111ded16e231adf2464b3838b204c5"
+}

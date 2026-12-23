@@ -1,0 +1,29 @@
+{
+  "runs": {
+    "fa2": {
+      "gain_vs_fa2_median_pct": 0.0,
+      "mean_seconds": 2.600995553,
+      "median_seconds": 2.594926931,
+      "seconds": [
+        2.643519756,
+        2.611703449,
+        2.562738056,
+        2.592089573,
+        2.594926931
+      ]
+    },
+    "fa3": {
+      "gain_vs_fa2_median_pct": -12.706194116028835,
+      "mean_seconds": 2.96494575,
+      "median_seconds": 2.972635807,
+      "seconds": [
+        2.9951157520000002,
+        2.972635807,
+        2.985351594,
+        2.913658926,
+        2.957966671
+      ]
+    }
+  },
+  "schema": "tei-bge-fa3-strided-persistent-scratch-repeat-10k-v25"
+}

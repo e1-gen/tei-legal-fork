@@ -1,0 +1,98 @@
+{
+  "schema": "tei7-us-legal-relevance-summary-v1",
+  "kind": "adapted_CLERC200_citation_retrieval_accidental_default_cls_pooling",
+  "note": "Sanitized receipt from baseline calibration attempt where 1_Pooling/config.json was omitted, causing TEI to fall back to default CLS pooling for BERT architectures.",
+  "query_count": 200,
+  "document_count": 521,
+  "chunk_count": 8707,
+  "models": {
+    "bge-m3": {
+      "dimension": 1024,
+      "pooling": "model config (CLS for XLM-R)"
+    },
+    "multilingual-e5-small": {
+      "dimension": 384,
+      "pooling": "TEI default fallback (accidental CLS)"
+    }
+  },
+  "results": {
+    "bge-m3": {
+      "recall_at_1": 0.3078333333333333,
+      "recall_at_5": 0.7258095238095238,
+      "recall_at_10": 0.7999404761904763,
+      "recall_at_20": 0.8649166666666668,
+      "ndcg_at_10": 0.7359069591820966,
+      "mrr": 0.8106740433796884
+    },
+    "multilingual-e5-small": {
+      "recall_at_1": 0.27375,
+      "recall_at_5": 0.6218095238095238,
+      "recall_at_10": 0.7208214285714285,
+      "recall_at_20": 0.7839166666666667,
+      "ndcg_at_10": 0.652302039099439,
+      "mrr": 0.7429470063199269
+    }
+  },
+  "paired_bootstrap": {
+    "seed": 20261023,
+    "resamples": 10000,
+    "metrics": {
+      "recall_at_10": {
+        "bge_mean": 0.7999404761904763,
+        "bge_ci95": [
+          0.7553565476190477,
+          0.8416666666666666
+        ],
+        "e5_mean": 0.7208214285714285,
+        "e5_ci95": [
+          0.6736666666666667,
+          0.7672511904761904
+        ],
+        "e5_minus_bge": -0.07911904761904763,
+        "e5_minus_bge_ci95": [
+          -0.12461904761904762,
+          -0.03370148809523811
+        ]
+      },
+      "ndcg_at_10": {
+        "bge_mean": 0.7359069591820966,
+        "bge_ci95": [
+          0.6923688858546503,
+          0.7785172070644996
+        ],
+        "e5_mean": 0.652302039099439,
+        "e5_ci95": [
+          0.606270533477479,
+          0.6987692301788944
+        ],
+        "e5_minus_bge": -0.08360492008265778,
+        "e5_minus_bge_ci95": [
+          -0.12569345708100052,
+          -0.04116440042523052
+        ]
+      },
+      "mrr": {
+        "bge_mean": 0.8106740433796884,
+        "bge_ci95": [
+          0.7633788224661431,
+          0.8567141751495102
+        ],
+        "e5_mean": 0.7429470063199269,
+        "e5_ci95": [
+          0.6916096574497396,
+          0.7935690214157306
+        ],
+        "e5_minus_bge": -0.06772703705976144,
+        "e5_minus_bge_ci95": [
+          -0.12144790973153981,
+          -0.014459613788339598
+        ]
+      }
+    }
+  },
+  "binary_sha256": "3290fa711228e56c2518461a307d875ae2b27db972f58931c84959aa77a5e1ae",
+  "implementation": {
+    "gate_script_sha256": "af117a0d3e14d58f33bad6209457076ae0eff458c559fd47bba79212da361289",
+    "embedding": "native TEI text path, float16, FA2, no truncation"
+  }
+}

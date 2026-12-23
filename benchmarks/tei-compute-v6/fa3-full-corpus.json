@@ -1,0 +1,18 @@
+{
+  "attention_24layer_seconds": [
+    2.919940185546875,
+    2.92652197265625,
+    2.9320869140625
+  ],
+  "batches": 186,
+  "limitation": "attention-only estimate using contiguous token-budget packing; final acceptance requires TEI integration",
+  "max_batch_tokens": 98303,
+  "median_attention_24layer_seconds": 2.92652197265625,
+  "row_limit": 2048,
+  "rows": 100000,
+  "schema": "mybase-flash-attn3-full-corpus-attention-v1",
+  "token_budget": 98304,
+  "tokenization_seconds": 19.49539698008448,
+  "useful_tokens": 18179728,
+  "wall_seconds": 34.72718793526292
+}

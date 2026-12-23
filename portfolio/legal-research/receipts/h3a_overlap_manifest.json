@@ -1,0 +1,32 @@
+{
+  "schema": "tei19-h3a-overlap-manifest-v1",
+  "source": "/content/in/candidate.jsonl",
+  "source_sha256": "fc73af8bc68530e6e5c321a511fb55a2fb399f9f06ec160e82a987957f79d3c3",
+  "source_rows": 86345,
+  "probe_rows": 14,
+  "rows": 86359,
+  "shards": 8,
+  "selection_rule": "full 86,345-row candidate slice, no sampling; 14 fixed probes (same list as TEI-15)",
+  "e5_token_lengths_corpus": {
+    "min": 6,
+    "median": 485,
+    "p95": 486,
+    "max": 486,
+    "histogram": {
+      "385-512": 78450,
+      "257-384": 2549,
+      "65-128": 1439,
+      "129-256": 2721,
+      "1-64": 1186
+    }
+  },
+  "source_load_seconds": 1.3743149120000453,
+  "tokenizer_load_seconds": 0.6894965409999259,
+  "tokenization_scan_seconds": 18.431942414000105,
+  "tokenizer_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+  "model": "/content/model",
+  "old_binary_sha256": "c9d62dd3594f01b067b03cfb8d3df0476d638a98331b1390f538374ef3ee248c",
+  "new_binary_sha256": "3290fa711228e56c2518461a307d875ae2b27db972f58931c84959aa77a5e1ae",
+  "script_sha256": "b25ee6e720f6e9f99797dc3696999ffd58bc2559a8da1679997fea7e6a7aeedb",
+  "scope": "full 86,359-row US slice; overlap = producer prepares binary shard k+1 while native embeds shard k via TEI_NATIVE_PLAN; serial arms replicate TEI-15 prep+native; common BGE chunking, indexing and transfer excluded"
+}

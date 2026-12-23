@@ -1,0 +1,61 @@
+{
+  "max_batch_tokens": 98304,
+  "median_cold_wall_seconds": 32.988291788,
+  "median_writer_seconds": 28.695080675,
+  "runs": [
+    {
+      "cold_wall_seconds": 32.988291788,
+      "dimension": 1024,
+      "elapsed_seconds": 28.695080675,
+      "input": "/workspace/mybase-real-100k.jsonl",
+      "input_sha256": "094b09c317b45dfa4e19afe0a32291f24816b3aefa9c2013e93eb8d5c2a65eb2",
+      "overflow_rows": 0,
+      "repeat": 1,
+      "resumed_from_rows": 0,
+      "rowmap": "/workspace/e2e/tei-bge-native-writer-tuned-b98304-100k/repeat1/rowmap.jsonl",
+      "rowmap_sha256": "2d6993ed9563617c7ff714bfd706e0d7d6f59d2dbd3231177e5337ea4d26eeeb",
+      "rows": 100000,
+      "schema": "tei-native-writer-receipt-v1",
+      "vector_bytes": 204800000,
+      "vectors": "/workspace/e2e/tei-bge-native-writer-tuned-b98304-100k/repeat1/vectors.f16",
+      "vectors_sha256": "332c4ba9c46538363ce15914ebe96b2fe34f7f651da821700566bc34cb8cb854"
+    },
+    {
+      "cold_wall_seconds": 32.982649088,
+      "dimension": 1024,
+      "elapsed_seconds": 28.672184908,
+      "input": "/workspace/mybase-real-100k.jsonl",
+      "input_sha256": "094b09c317b45dfa4e19afe0a32291f24816b3aefa9c2013e93eb8d5c2a65eb2",
+      "overflow_rows": 0,
+      "repeat": 2,
+      "resumed_from_rows": 0,
+      "rowmap": "/workspace/e2e/tei-bge-native-writer-tuned-b98304-100k/repeat2/rowmap.jsonl",
+      "rowmap_sha256": "2d6993ed9563617c7ff714bfd706e0d7d6f59d2dbd3231177e5337ea4d26eeeb",
+      "rows": 100000,
+      "schema": "tei-native-writer-receipt-v1",
+      "vector_bytes": 204800000,
+      "vectors": "/workspace/e2e/tei-bge-native-writer-tuned-b98304-100k/repeat2/vectors.f16",
+      "vectors_sha256": "332c4ba9c46538363ce15914ebe96b2fe34f7f651da821700566bc34cb8cb854"
+    },
+    {
+      "cold_wall_seconds": 33.689890584,
+      "dimension": 1024,
+      "elapsed_seconds": 29.497980851,
+      "input": "/workspace/mybase-real-100k.jsonl",
+      "input_sha256": "094b09c317b45dfa4e19afe0a32291f24816b3aefa9c2013e93eb8d5c2a65eb2",
+      "overflow_rows": 0,
+      "repeat": 3,
+      "resumed_from_rows": 0,
+      "rowmap": "/workspace/e2e/tei-bge-native-writer-tuned-b98304-100k/repeat3/rowmap.jsonl",
+      "rowmap_sha256": "2d6993ed9563617c7ff714bfd706e0d7d6f59d2dbd3231177e5337ea4d26eeeb",
+      "rows": 100000,
+      "schema": "tei-native-writer-receipt-v1",
+      "vector_bytes": 204800000,
+      "vectors": "/workspace/e2e/tei-bge-native-writer-tuned-b98304-100k/repeat3/vectors.f16",
+      "vectors_sha256": "dba6c4c14b2bfa0ee4130cdee8321d67c1b93b808711ce8b0b1c1e65e328ef8e"
+    }
+  ],
+  "runs_sha256": "9000e355a40671ef3e7040dda29b6eee3bb8a463c6325d3df3b27d2ea7d4110f",
+  "schema": "tei-native-writer-tuned-100k-v1",
+  "window": 512
+}

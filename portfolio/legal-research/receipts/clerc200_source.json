@@ -1,0 +1,7 @@
+{
+  "url": "https://huggingface.co/datasets/jhu-clsp/CLERC/resolve/ef042f8ab436f78704f17faa0a866d1b2b862f6f/generation/test.jsonl",
+  "revision": "ef042f8ab436f78704f17faa0a866d1b2b862f6f",
+  "bytes": 20444211,
+  "prefix_sha256": "c5d6f0f4d2b9da0d5fb70afafbe5c13f2867b27379aadc5bc593231990803e73",
+  "rows": 200
+}

@@ -1,0 +1,62 @@
+{
+ "vec-r1-patch0": {
+  "min_cos_vs_first_stock": 0.9999070763587952,
+  "max_abs_diff": 0.0014421837404370308,
+  "bit_identical": false
+ },
+ "vec-r1-patch1": {
+  "min_cos_vs_first_stock": 0.9999070763587952,
+  "max_abs_diff": 0.0014421837404370308,
+  "bit_identical": false
+ },
+ "vec-r1-stock": {
+  "min_cos_vs_first_stock": 1.0,
+  "max_abs_diff": 0.0,
+  "bit_identical": true
+ },
+ "vec-r2-patch0": {
+  "min_cos_vs_first_stock": 0.999954104423523,
+  "max_abs_diff": 0.0010614916682243347,
+  "bit_identical": false
+ },
+ "vec-r2-patch1": {
+  "min_cos_vs_first_stock": 0.9999070763587952,
+  "max_abs_diff": 0.0014421837404370308,
+  "bit_identical": false
+ },
+ "vec-r2-stock": {
+  "min_cos_vs_first_stock": 0.999954104423523,
+  "max_abs_diff": 0.0010614916682243347,
+  "bit_identical": false
+ },
+ "vec-r3-patch0": {
+  "min_cos_vs_first_stock": 0.9999836683273315,
+  "max_abs_diff": 0.0007027704268693924,
+  "bit_identical": false
+ },
+ "vec-r3-patch1": {
+  "min_cos_vs_first_stock": 0.999954104423523,
+  "max_abs_diff": 0.0010614916682243347,
+  "bit_identical": false
+ },
+ "vec-r3-stock": {
+  "min_cos_vs_first_stock": 0.999954104423523,
+  "max_abs_diff": 0.0010614916682243347,
+  "bit_identical": false
+ },
+ "vec-r4-patch0": {
+  "min_cos_vs_first_stock": 0.9999916553497314,
+  "max_abs_diff": 0.0007444024085998535,
+  "bit_identical": false
+ },
+ "vec-r4-patch1": {
+  "min_cos_vs_first_stock": 0.9999070763587952,
+  "max_abs_diff": 0.0014421837404370308,
+  "bit_identical": false
+ },
+ "vec-r4-stock": {
+  "min_cos_vs_first_stock": 0.9999538064002991,
+  "max_abs_diff": 0.001011095941066742,
+  "bit_identical": false
+ }
+}

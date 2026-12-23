@@ -1,0 +1,26 @@
+{
+  "queries_sha256": "a493be9e775fce524cea9af8a6d5955ae647d2005681ca602c05d07d5729391d",
+  "documents_sha256": "743cdde4fd41a1f9cd9c977ebc65e600c80701ab41558190582faa045323fba9",
+  "labels_sha256": "bad1e1aebdc0c44c6778becffcd6821b19c84916ca92f3bcd50d5fd86cffce61",
+  "chunks_common_sha256": "4f11e62f64acffd181d726bcb529f95e30f08c62d175b824995b38c09de9ce55",
+  "inputs": {
+    "bge-m3": {
+      "path": "bge-m3.jsonl",
+      "sha256": "4f11e62f64acffd181d726bcb529f95e30f08c62d175b824995b38c09de9ce55",
+      "query_prefix": "",
+      "passage_prefix": ""
+    },
+    "multilingual-e5-small": {
+      "path": "multilingual-e5-small.jsonl",
+      "sha256": "e70bc78d61ec46217dc03acbb4b3b62014b18f62262dcbe31777af47412d42ae",
+      "query_prefix": "query: ",
+      "passage_prefix": "passage: "
+    }
+  },
+  "tokenizer_sha256": {
+    "bge-m3": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "multilingual-e5-small": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+  },
+  "binary_sha256": "3290fa711228e56c2518461a307d875ae2b27db972f58931c84959aa77a5e1ae",
+  "script_sha256": "af117a0d3e14d58f33bad6209457076ae0eff458c559fd47bba79212da361289"
+}

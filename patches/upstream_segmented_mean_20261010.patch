@@ -1,0 +1,431 @@
+From b0283165ff777f534c68ac26dda0f115dacb63b5 Mon Sep 17 00:00:00 2001
+From: e1-gen <125469986+e1-gen@users.noreply.github.com>
+Date: Sat, 10 Oct 2026 16:51:35 +0000
+Subject: [PATCH] perf(candle): fuse FP16 mean pooling for packed FlashBert
+ batches
+
+FlashBert mean pooling currently runs narrow -> sum_keepdim -> divide for
+every pooled sequence and concatenates the results, which costs several
+CUDA launches per request in a batch.
+
+Add an opt-in single-launch CUDA kernel that pools all selected segments
+of the packed hidden states at once. It reproduces Candle's FP16
+power-of-two reduction tree and FP16 reciprocal scale, so the pooled
+vectors are bit-identical to the existing path.
+
+- Enabled only with TEI_CANDLE_SEGMENTED_MEAN=1; default behaviour is
+  unchanged.
+- Used only for contiguous CUDA F16 inputs with sequence lengths 1..=512
+  and hidden sizes 1..=4096; every other case (CPU, F32, longer
+  sequences) falls back to the existing path.
+- The kernel is compiled with nvcc in build.rs only when the `cuda`
+  feature is enabled; CPU, Metal and MKL builds are not affected.
+- Tests compare bit-exactly against the existing implementation for all
+  lengths 1..=512, ten hidden sizes, reordered and duplicated pooled
+  indices, extreme/cancelling values, and fallback/invalid inputs.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Cargo.lock                                   |   1 +
+ backends/candle/Cargo.toml                   |   1 +
+ backends/candle/build.rs                     |  19 ++
+ backends/candle/kernels/segmented_mean.cu    |  34 +++
+ backends/candle/src/layers/mod.rs            |   2 +
+ backends/candle/src/layers/segmented_mean.rs | 255 +++++++++++++++++++
+ backends/candle/src/models/flash_bert.rs     |  13 +-
+ 7 files changed, 324 insertions(+), 1 deletion(-)
+ create mode 100644 backends/candle/kernels/segmented_mean.cu
+ create mode 100644 backends/candle/src/layers/segmented_mean.rs
+
+diff --git a/Cargo.lock b/Cargo.lock
+index 34db53a..e82c00f 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4556,6 +4556,7 @@ dependencies = [
+  "candle-nn",
+  "candle-rotary",
+  "candle-transformers",
++ "half",
+  "hf-hub",
+  "insta",
+  "intel-mkl-src",
+diff --git a/backends/candle/Cargo.toml b/backends/candle/Cargo.toml
+index 1dbbf2c..487e3b4 100644
+--- a/backends/candle/Cargo.toml
++++ b/backends/candle/Cargo.toml
+@@ -7,6 +7,7 @@ homepage.workspace = true
+ 
+ [dependencies]
+ anyhow = { workspace = true }
++half = { workspace = true }
+ accelerate-src = { version = "0.3.2", optional = true }
+ intel-mkl-src = { workspace = true, optional = true }
+ candle = { workspace = true }
+diff --git a/backends/candle/build.rs b/backends/candle/build.rs
+index 5168004..34947b9 100644
+--- a/backends/candle/build.rs
++++ b/backends/candle/build.rs
+@@ -1,6 +1,25 @@
+ use anyhow::{bail, Context, Result};
+ 
+ fn main() {
++    println!("cargo:rerun-if-changed=kernels/segmented_mean.cu");
++    if std::env::var_os("CARGO_FEATURE_CUDA").is_some() {
++        let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
++        let cuda = std::env::var("CUDA_HOME").unwrap_or_else(|_| "/usr/local/cuda".into());
++        let cap = set_compute_cap().expect("CUDA compute capability required");
++        let status = std::process::Command::new(format!("{cuda}/bin/nvcc"))
++            .args([
++                "--ptx",
++                "-O3",
++                "--fmad=false",
++                &format!("-arch=compute_{cap}"),
++                "kernels/segmented_mean.cu",
++                "-o",
++            ])
++            .arg(out.join("segmented_mean.ptx"))
++            .status()
++            .expect("nvcc segmented mean");
++        assert!(status.success(), "segmented mean CUDA compilation failed");
++    }
+     println!("cargo:rerun-if-env-changed=CUDA_COMPUTE_CAP");
+     if let Ok(compute_cap) = set_compute_cap() {
+         println!("cargo:rustc-env=CUDA_COMPUTE_CAP={compute_cap}");
+diff --git a/backends/candle/kernels/segmented_mean.cu b/backends/candle/kernels/segmented_mean.cu
+new file mode 100644
+index 0000000..482d83c
+--- /dev/null
++++ b/backends/candle/kernels/segmented_mean.cu
+@@ -0,0 +1,34 @@
++#include <cuda_fp16.h>
++#include <stdint.h>
++
++// Match Candle fast_sum's FP16 power-of-two reduction and FP16 affine scale.
++// One block owns a sequence and 32 adjacent features; no inter-block atomics.
++extern "C" __global__ void segmented_mean_f16(
++    const __half* input, const uint32_t* segments, __half* output,
++    const uint32_t dimension) {
++    const uint32_t row = blockIdx.y;
++    const uint32_t start = segments[3 * row];
++    const uint32_t length = segments[3 * row + 1];
++    const __half scale = __ushort_as_half((unsigned short)segments[3 * row + 2]);
++    const uint32_t feature = blockIdx.x * 32 + threadIdx.x;
++    uint32_t width = 1;
++    while (width < length) width <<= 1;
++    __shared__ __half values[512 * 32];
++    for (uint32_t t = threadIdx.y; t < width; t += 8) {
++        // Candle initializes to +0 before adding the first element.
++        __half v = __float2half(0.0f);
++        if (t < length && feature < dimension)
++            v = __hadd(v, input[((size_t)start + t) * dimension + feature]);
++        values[t * 32 + threadIdx.x] = v;
++    }
++    for (uint32_t s = width / 2; s > 0; s >>= 1) {
++        __syncthreads();
++        for (uint32_t t = threadIdx.y; t < s; t += 8)
++            values[t * 32 + threadIdx.x] = __hadd(values[t * 32 + threadIdx.x],
++                                                 values[(t + s) * 32 + threadIdx.x]);
++    }
++    __syncthreads();
++    if (threadIdx.y == 0 && feature < dimension)
++        output[(size_t)row * dimension + feature] =
++            __hadd(__hmul(values[threadIdx.x], scale), __float2half(0.0f));
++}
+diff --git a/backends/candle/src/layers/mod.rs b/backends/candle/src/layers/mod.rs
+index 8f455b9..7a8949d 100644
+--- a/backends/candle/src/layers/mod.rs
++++ b/backends/candle/src/layers/mod.rs
+@@ -15,3 +15,5 @@ pub use linear::{HiddenAct, Linear};
+ #[allow(unused_imports)]
+ pub use rms_norm::RMSNorm;
+ pub use rotary::{apply_rotary, get_cos_sin, get_inv_freqs, RopeParameters, RopeScaling};
++
++pub mod segmented_mean;
+diff --git a/backends/candle/src/layers/segmented_mean.rs b/backends/candle/src/layers/segmented_mean.rs
+new file mode 100644
+index 0000000..fdb9c1d
+--- /dev/null
++++ b/backends/candle/src/layers/segmented_mean.rs
+@@ -0,0 +1,255 @@
++//! Opt-in packed mean pooling, preserving Candle's FP16 reduction tree.
++use candle::{DType, Device, Result, Tensor};
++
++pub fn enabled() -> bool {
++    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ENABLED.get_or_init(|| std::env::var("TEI_CANDLE_SEGMENTED_MEAN").as_deref() == Ok("1"))
++}
++
++/// None means unsupported: caller retains its original mean-pooling path.
++pub fn try_forward(input: &Tensor, offsets: &[u32], pooled: &[u32]) -> Result<Option<Tensor>> {
++    if !matches!(input.device(), Device::Cuda(_))
++        || input.dtype() != DType::F16
++        || !input.is_contiguous()
++    {
++        return Ok(None);
++    }
++    let (tokens, dimension) = input.dims2()?;
++    if offsets.len() < 2
++        || offsets[0] != 0
++        || offsets.last().copied() != Some(tokens as u32)
++        || tokens > u32::MAX as usize
++        || offsets.windows(2).any(|w| w[0] >= w[1])
++    {
++        candle::bail!("invalid segmented mean offsets");
++    }
++    if pooled.iter().any(|&i| i as usize >= offsets.len() - 1) {
++        candle::bail!("invalid segmented mean pooled index");
++    }
++    if dimension == 0
++        || dimension > 4096
++        || pooled.is_empty()
++        || pooled.len() > 65535
++        || pooled
++            .iter()
++            .any(|&i| offsets[i as usize + 1] - offsets[i as usize] > 512)
++    {
++        return Ok(None);
++    }
++    let mut segments = Vec::with_capacity(pooled.len() * 3);
++    for &i in pooled {
++        let i = i as usize;
++        let length = offsets[i + 1] - offsets[i];
++        let scale = half::f16::from_f64(1.0 / length as f64).to_bits();
++        segments.extend_from_slice(&[offsets[i], length, scale as u32]);
++    }
++    #[cfg(feature = "cuda")]
++    {
++        let segments = Tensor::from_vec(segments, (pooled.len(), 3), input.device())?;
++        Ok(Some(input.apply_op1_no_bwd(&SegmentedMean {
++            segments,
++            rows: pooled.len(),
++        })?))
++    }
++    #[cfg(not(feature = "cuda"))]
++    Ok(None)
++}
++
++#[cfg(feature = "cuda")]
++struct SegmentedMean {
++    segments: Tensor,
++    rows: usize,
++}
++
++#[cfg(feature = "cuda")]
++impl candle::CustomOp1 for SegmentedMean {
++    fn name(&self) -> &'static str {
++        "segmented-mean-f16"
++    }
++    fn cpu_fwd(
++        &self,
++        _: &candle::CpuStorage,
++        _: &candle::Layout,
++    ) -> Result<(candle::CpuStorage, candle::Shape)> {
++        candle::bail!("segmented mean requires CUDA")
++    }
++    fn cuda_fwd(
++        &self,
++        storage: &candle::CudaStorage,
++        layout: &candle::Layout,
++    ) -> Result<(candle::CudaStorage, candle::Shape)> {
++        use candle::backend::BackendStorage;
++        use candle::cuda_backend::{
++            cudarc::driver::{LaunchAsync, LaunchConfig},
++            WrapErr,
++        };
++        let (_, dimension) = layout.shape().dims2()?;
++        let dev = storage.device();
++        let input = storage
++            .as_cuda_slice::<half::f16>()?
++            .slice(layout.start_offset()..);
++        let (meta, _) = self.segments.storage_and_layout();
++        let meta = match &*meta {
++            candle::Storage::Cuda(s) => s.as_cuda_slice::<u32>()?,
++            _ => candle::bail!("segmented mean metadata requires CUDA"),
++        };
++        let output = unsafe { dev.alloc::<half::f16>(self.rows * dimension) }.w()?;
++        let function = dev.get_or_load_func(
++            "segmented_mean_f16",
++            include_str!(concat!(env!("OUT_DIR"), "/segmented_mean.ptx")),
++        )?;
++        let config = LaunchConfig {
++            grid_dim: (dimension.div_ceil(32) as u32, self.rows as u32, 1),
++            block_dim: (32, 8, 1),
++            shared_mem_bytes: 0,
++        };
++        unsafe { function.launch(config, (&input, meta, &output, dimension as u32)) }.w()?;
++        Ok((
++            candle::CudaStorage::wrap_cuda_slice(output, dev.clone()),
++            (self.rows, dimension).into(),
++        ))
++    }
++}
++
++#[cfg(all(test, feature = "cuda"))]
++mod tests {
++    use super::*;
++    fn reference(input: &Tensor, offsets: &[u32], rows: &[u32]) -> Result<Tensor> {
++        let values: Result<Vec<_>> = rows
++            .iter()
++            .map(|&i| {
++                let start = offsets[i as usize];
++                let length = offsets[i as usize + 1] - start;
++                input
++                    .narrow(0, start as usize, length as usize)?
++                    .sum_keepdim(0)?
++                    / length as f64
++            })
++            .collect();
++        Tensor::cat(&values?, 0)
++    }
++    fn check(lengths: &[u32], rows: &[u32], dimension: usize, extreme: bool) -> Result<()> {
++        let dev = Device::new_cuda(0)?;
++        let mut offsets = vec![0];
++        for &length in lengths {
++            offsets.push(offsets.last().unwrap() + length);
++        }
++        let tokens = *offsets.last().unwrap() as usize;
++        let values: Vec<half::f16> = (0..tokens * dimension)
++            .map(|i| {
++                let v = if extreme {
++                    match (i / dimension) % 4 {
++                        0 => 60000.,
++                        1 => -60000.,
++                        2 => 0.00006103515625,
++                        _ => -0.00006103515625,
++                    }
++                } else {
++                    ((i * 37 % 211) as f32 - 105.) / 32.
++                };
++                half::f16::from_f32(v)
++            })
++            .collect();
++        let input = Tensor::from_vec(values, (tokens, dimension), &dev)?;
++        let old = reference(&input, &offsets, rows)?.to_vec2::<half::f16>()?;
++        let new = try_forward(&input, &offsets, rows)?
++            .unwrap()
++            .to_vec2::<half::f16>()?;
++        for (a, b) in old.iter().flatten().zip(new.iter().flatten()) {
++            assert!(
++                a.to_bits() == b.to_bits() || (a.is_nan() && b.is_nan()),
++                "{a:?} != {b:?}"
++            );
++        }
++        Ok(())
++    }
++    #[test]
++    fn segmented_mean_variable_subset_exact() -> Result<()> {
++        check(
++            &[1, 2, 3, 7, 31, 32, 33, 127, 255, 511, 512],
++            &[10, 0, 7, 2, 10, 9, 1],
++            384,
++            false,
++        )?;
++        check(&[1], &[0], 384, false)?;
++        check(&[3, 512], &[1, 0], 37, false)
++    }
++    #[test]
++    fn segmented_mean_cancellation_exact() -> Result<()> {
++        check(&[1, 7, 128, 511, 512], &[4, 0, 1, 3, 2], 384, true)
++    }
++    #[test]
++    fn segmented_mean_model_widths_exact() -> Result<()> {
++        for dimension in [1, 32, 64, 128, 256, 384, 768, 1024, 1536, 4096] {
++            check(
++                &[1, 3, 33, 127, 256, 511, 512],
++                &[6, 2, 0, 5, 1, 4, 3, 6],
++                dimension,
++                false,
++            )?;
++        }
++        Ok(())
++    }
++    #[test]
++    fn segmented_mean_all_supported_lengths_exact() -> Result<()> {
++        for start in (1..=512).step_by(32) {
++            let lengths: Vec<u32> = (start..start + 32).collect();
++            let rows: Vec<u32> = (0..32).rev().collect();
++            check(&lengths, &rows, 37, false)?;
++        }
++        Ok(())
++    }
++    #[test]
++    fn segmented_mean_fallback_validation() -> Result<()> {
++        let cpu = Tensor::zeros((3, 384), DType::F16, &Device::Cpu)?;
++        assert!(try_forward(&cpu, &[0, 3], &[0])?.is_none());
++        let dev = Device::new_cuda(0)?;
++        let x = Tensor::zeros((513, 384), DType::F16, &dev)?;
++        assert!(try_forward(&x, &[0, 513], &[0])?.is_none());
++        assert!(try_forward(&x.to_dtype(DType::F32)?, &[0, 513], &[0])?.is_none());
++        assert!(try_forward(&x, &[0, 3], &[0]).is_err());
++        assert!(try_forward(&x, &[0, 513], &[1]).is_err());
++        assert!(try_forward(&x, &[0, 0, 513], &[0]).is_err());
++        Ok(())
++    }
++    #[test]
++    fn segmented_mean_microbenchmark() -> Result<()> {
++        let dev = Device::new_cuda(0)?;
++        let mut offsets = vec![0];
++        for i in 0..128 {
++            offsets.push(offsets.last().unwrap() + 32 + (i * 17 % 481));
++        }
++        let tokens = *offsets.last().unwrap() as usize;
++        let rows: Vec<u32> = (0..128).collect();
++        let input = Tensor::ones((tokens, 384), DType::F16, &dev)?;
++        for _ in 0..3 {
++            reference(&input, &offsets, &rows)?;
++            try_forward(&input, &offsets, &rows)?;
++        }
++        dev.synchronize()?;
++        for repeat in 0..3 {
++            let order = if repeat % 2 == 0 {
++                [false, true]
++            } else {
++                [true, false]
++            };
++            for fast in order {
++                dev.synchronize()?;
++                let started = std::time::Instant::now();
++                for _ in 0..10 {
++                    if fast {
++                        try_forward(&input, &offsets, &rows)?.unwrap();
++                    } else {
++                        reference(&input, &offsets, &rows)?;
++                    }
++                }
++                dev.synchronize()?;
++                println!(
++                    "POOL_MICRO {}",
++                    serde_json::json!({"fast":fast,"repeat":repeat,"iterations":10,"rows":128,"tokens":tokens,"seconds":started.elapsed().as_secs_f64()})
++                );
++            }
++        }
++        Ok(())
++    }
++}
+diff --git a/backends/candle/src/models/flash_bert.rs b/backends/candle/src/models/flash_bert.rs
+index 824a6b8..26495f5 100644
+--- a/backends/candle/src/models/flash_bert.rs
++++ b/backends/candle/src/models/flash_bert.rs
+@@ -439,7 +439,18 @@ impl FlashBertModel {
+                 }
+                 // Mean pooling
+                 Pool::Mean => {
+-                    if batch_size > 1 {
++                    let segmented = if crate::layers::segmented_mean::enabled() {
++                        crate::layers::segmented_mean::try_forward(
++                            &outputs,
++                            &batch.cumulative_seq_lengths,
++                            &batch.pooled_indices,
++                        )?
++                    } else {
++                        None
++                    };
++                    if let Some(pooled) = segmented {
++                        Some(pooled)
++                    } else if batch_size > 1 {
+                         // for each request that requires pooling
+                         let results: Result<Vec<Tensor>> = batch
+                             .pooled_indices
+-- 
+2.34.1
+

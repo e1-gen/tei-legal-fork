@@ -1,0 +1,16 @@
+{
+  "rows": 86359,
+  "corpus_rows": 86345,
+  "probe_rows": 14,
+  "shards": 8,
+  "medians": {
+    "old_serial_prepare_native": 42.57562926299988,
+    "overlap_wall": 26.231942155999832,
+    "binary_serial_prepare_native": 40.159886620999956
+  },
+  "min_cosine_all_runs": 0.9999943375587463,
+  "max_abs_all_runs": 0.0006095990538597107,
+  "criterion": "median overlap wall vs median old_serial prep+native: >= 1.10x = pass; < 1.05x = kill",
+  "criterion_ratio": 1.6230452556583532,
+  "verdict": "PASS: overlap prep+native >= 1.10x (measured 1.62305)"
+}

@@ -1,0 +1,26 @@
+{
+  "input_sha256": "094b09c317b45dfa4e19afe0a32291f24816b3aefa9c2013e93eb8d5c2a65eb2",
+  "runs": {
+    "cutlass-ffn": {
+      "gain_vs_fa2_median_pct": 0.2047124995527172,
+      "mean_seconds": 28.130471023000002,
+      "median_seconds": 28.105940832,
+      "seconds": [
+        28.105940832,
+        28.098180553,
+        28.187291684
+      ]
+    },
+    "fa2": {
+      "gain_vs_fa2_median_pct": 0.0,
+      "mean_seconds": 28.416778165333334,
+      "median_seconds": 28.163477206,
+      "seconds": [
+        28.163477206,
+        28.158130272,
+        28.928727018
+      ]
+    }
+  },
+  "schema": "tei-bge-cutlass-ffn-repeat-100k-v27"
+}

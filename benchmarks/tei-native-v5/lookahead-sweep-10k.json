@@ -1,0 +1,21 @@
+{
+  "cases": {
+    "1024": {
+      "median_cold_wall_seconds": 6.577908335,
+      "median_writer_seconds": 2.613811507,
+      "successful_repeats": 3
+    },
+    "2048": {
+      "median_cold_wall_seconds": 6.592567979,
+      "median_writer_seconds": 2.588019212,
+      "successful_repeats": 3
+    },
+    "512": {
+      "median_cold_wall_seconds": 6.908907994,
+      "median_writer_seconds": 2.955854201,
+      "successful_repeats": 3
+    }
+  },
+  "runs_sha256": "8570ea0639dc8e8cfd70f8b005add9239cd4da7b0b25de482dbde55a6418caf6",
+  "schema": "tei-native-lookahead-sweep-v1"
+}

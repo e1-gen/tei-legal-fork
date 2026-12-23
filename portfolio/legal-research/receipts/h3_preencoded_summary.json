@@ -1,0 +1,47 @@
+{
+  "rows": 86359,
+  "corpus_rows": 86345,
+  "probe_rows": 14,
+  "medians": {
+    "old_text": {
+      "prepare_seconds": 20.35770267399994,
+      "native_seconds": 22.734862885,
+      "process_seconds": 24.986269909000384,
+      "prepare_native_seconds": 43.09256555899994,
+      "prepare_process_seconds": 45.34397258300032
+    },
+    "new_text": {
+      "prepare_seconds": 20.413475025000025,
+      "native_seconds": 22.632602456,
+      "process_seconds": 24.981846771000164,
+      "prepare_native_seconds": 43.046077481000026,
+      "prepare_process_seconds": 45.39532179600019
+    },
+    "preencoded": {
+      "prepare_seconds": 26.390568553000094,
+      "native_seconds": 24.38802149,
+      "process_seconds": 26.77332344799993,
+      "prepare_native_seconds": 50.778590043000094,
+      "prepare_process_seconds": 53.16389200100002
+    },
+    "binary": {
+      "prepare_seconds": 20.778086842999983,
+      "native_seconds": 20.665493425,
+      "process_seconds": 23.06739997700015,
+      "prepare_native_seconds": 41.443580267999984,
+      "prepare_process_seconds": 43.84420586900001
+    }
+  },
+  "min_cosine_all_runs": 0.9999943375587463,
+  "max_abs_all_runs": 0.0006095990538597107,
+  "unique_vector_files": 12,
+  "all_vector_files_byte_identical": false,
+  "binary_native_speedup_vs_old": 1.1001364650454746,
+  "binary_prep_native_speedup_vs_old": 1.039788678495839,
+  "binary_prep_process_speedup_vs_old": 1.0342067254788785,
+  "preencoded_native_speedup_vs_old": 0.9322143206377829,
+  "new_text_native_ratio_vs_old": 1.0045182797337957,
+  "criterion": "prep+native binary vs old_text >= 1.05x = pass; below, or any parity fail, = kill",
+  "criterion_ratio": 1.039788678495839,
+  "verdict": "KILL: prep+native below 1.05x (measured 1.03979)"
+}

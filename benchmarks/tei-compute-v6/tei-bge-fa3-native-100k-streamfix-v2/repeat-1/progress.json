@@ -1,0 +1,6 @@
+{
+  "schema": "tei-native-writer-progress-v1",
+  "completed_rows": 100000,
+  "dimension": 1024,
+  "vector_bytes": 204800000
+}

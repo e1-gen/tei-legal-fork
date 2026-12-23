@@ -1,0 +1,41 @@
+{
+  "median_cold_wall_seconds_repeat2_3": 33.9416099325,
+  "results_sha256": "ac84019938de7da7c9ba477c264315ab36082ea80ece83c7cbc581a2da96c533",
+  "runs": [
+    {
+      "cold_wall_seconds": 33.872607065,
+      "dimension": 1024,
+      "elapsed_seconds": 29.716328802,
+      "input": "/workspace/mybase-real-100k.jsonl",
+      "input_sha256": "094b09c317b45dfa4e19afe0a32291f24816b3aefa9c2013e93eb8d5c2a65eb2",
+      "overflow_rows": 0,
+      "repeat": 2,
+      "resumed_from_rows": 0,
+      "rowmap": "/workspace/e2e/tei-bge-native-writer-100k-repeat2/rowmap.jsonl",
+      "rowmap_sha256": "2d6993ed9563617c7ff714bfd706e0d7d6f59d2dbd3231177e5337ea4d26eeeb",
+      "rows": 100000,
+      "schema": "tei-native-writer-receipt-v1",
+      "vector_bytes": 204800000,
+      "vectors": "/workspace/e2e/tei-bge-native-writer-100k-repeat2/vectors.f16",
+      "vectors_sha256": "eaea1fec6e0403d60f38d0d1ff122aaadc111ded16e231adf2464b3838b204c5"
+    },
+    {
+      "cold_wall_seconds": 34.0106128,
+      "dimension": 1024,
+      "elapsed_seconds": 30.041007234,
+      "input": "/workspace/mybase-real-100k.jsonl",
+      "input_sha256": "094b09c317b45dfa4e19afe0a32291f24816b3aefa9c2013e93eb8d5c2a65eb2",
+      "overflow_rows": 0,
+      "repeat": 3,
+      "resumed_from_rows": 0,
+      "rowmap": "/workspace/e2e/tei-bge-native-writer-100k-repeat3/rowmap.jsonl",
+      "rowmap_sha256": "2d6993ed9563617c7ff714bfd706e0d7d6f59d2dbd3231177e5337ea4d26eeeb",
+      "rows": 100000,
+      "schema": "tei-native-writer-receipt-v1",
+      "vector_bytes": 204800000,
+      "vectors": "/workspace/e2e/tei-bge-native-writer-100k-repeat3/vectors.f16",
+      "vectors_sha256": "eaea1fec6e0403d60f38d0d1ff122aaadc111ded16e231adf2464b3838b204c5"
+    }
+  ],
+  "schema": "tei-native-writer-cold-repeats-v1"
+}

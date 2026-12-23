@@ -1,0 +1,35 @@
+{
+  "idempotent_rerun_seconds": 4.700511551,
+  "idempotent_sha_unchanged": true,
+  "interrupted_after_fsynced_rows": 30208,
+  "quality": {
+    "dimension": 1024,
+    "finite": true,
+    "norm_max": 1.0000697374343872,
+    "norm_mean": 0.9999998211860657,
+    "norm_min": 0.9999389052391052,
+    "receipt_sha256": "e308482ed652ace4dba4038b58a73c0e5663348cc4560abb03820fa4b45ef310",
+    "rowmap_sha256": "2d6993ed9563617c7ff714bfd706e0d7d6f59d2dbd3231177e5337ea4d26eeeb",
+    "rows": 100000,
+    "sample_rows": 10000,
+    "schema": "tei-native-writer-quality-v1",
+    "unique_stable_ids": 100000,
+    "vectors_sha256": "eaea1fec6e0403d60f38d0d1ff122aaadc111ded16e231adf2464b3838b204c5"
+  },
+  "receipt": {
+    "dimension": 1024,
+    "elapsed_seconds": 21.333112144,
+    "input": "/workspace/mybase-real-100k.jsonl",
+    "input_sha256": "094b09c317b45dfa4e19afe0a32291f24816b3aefa9c2013e93eb8d5c2a65eb2",
+    "overflow_rows": 0,
+    "resumed_from_rows": 30208,
+    "rowmap": "/workspace/e2e/tei-bge-native-writer-async-resume-test-v3/rowmap.jsonl",
+    "rowmap_sha256": "2d6993ed9563617c7ff714bfd706e0d7d6f59d2dbd3231177e5337ea4d26eeeb",
+    "rows": 100000,
+    "schema": "tei-native-writer-receipt-v1",
+    "vector_bytes": 204800000,
+    "vectors": "/workspace/e2e/tei-bge-native-writer-async-resume-test-v3/vectors.f16",
+    "vectors_sha256": "eaea1fec6e0403d60f38d0d1ff122aaadc111ded16e231adf2464b3838b204c5"
+  },
+  "schema": "tei-native-writer-async-resume-test-v1"
+}

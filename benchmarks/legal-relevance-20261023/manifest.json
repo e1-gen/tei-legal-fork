@@ -1,0 +1,68 @@
+{
+  "schema": "tei7-us-legal-relevance-v1",
+  "kind": "adapted_CLERC200_citation_retrieval_not_official_CLERC_score",
+  "source": {
+    "url": "https://huggingface.co/datasets/jhu-clsp/CLERC/resolve/ef042f8ab436f78704f17faa0a866d1b2b862f6f/generation/test.jsonl",
+    "revision": "ef042f8ab436f78704f17faa0a866d1b2b862f6f",
+    "bytes": 20444211,
+    "prefix_sha256": "c5d6f0f4d2b9da0d5fb70afafbe5c13f2867b27379aadc5bc593231990803e73",
+    "rows": 200
+  },
+  "selection_rule": "first 200 lines of generation/test.jsonl at the pinned revision; each citation with a non-empty body becomes a candidate document keyed by sha256(body); gold is the deduplicated set of those keys; exact citation strings are masked with ' [citation] ' using a whitespace-flex literal regex; the pool is the union over rows (other cited cases are distractors, not curated hard negatives)",
+  "counts": {
+    "queries": 200,
+    "documents": 521,
+    "chunks": 8707,
+    "query_chunks": 207,
+    "document_chunks": 8500
+  },
+  "chunking": {
+    "boundary_tokenizer": "bge-m3",
+    "tokens_per_chunk": 470,
+    "overlap": 0,
+    "max_tokens_per_chunk": 512,
+    "aggregation": "mean of L2-normalized query chunk vectors, then L2 normalization; maximum document-chunk cosine; equal no-overlap full-text chunking"
+  },
+  "prefixes": {
+    "bge-m3": {
+      "query": "",
+      "passage": ""
+    },
+    "multilingual-e5-small": {
+      "query": "query: ",
+      "passage": "passage: "
+    }
+  },
+  "artifacts": {
+    "queries_sha256": "a493be9e775fce524cea9af8a6d5955ae647d2005681ca602c05d07d5729391d",
+    "documents_sha256": "743cdde4fd41a1f9cd9c977ebc65e600c80701ab41558190582faa045323fba9",
+    "labels_sha256": "bad1e1aebdc0c44c6778becffcd6821b19c84916ca92f3bcd50d5fd86cffce61",
+    "chunks_common_sha256": "4f11e62f64acffd181d726bcb529f95e30f08c62d175b824995b38c09de9ce55",
+    "inputs": {
+      "bge-m3": {
+        "path": "bge-m3.jsonl",
+        "sha256": "4f11e62f64acffd181d726bcb529f95e30f08c62d175b824995b38c09de9ce55",
+        "query_prefix": "",
+        "passage_prefix": ""
+      },
+      "multilingual-e5-small": {
+        "path": "multilingual-e5-small.jsonl",
+        "sha256": "e70bc78d61ec46217dc03acbb4b3b62014b18f62262dcbe31777af47412d42ae",
+        "query_prefix": "query: ",
+        "passage_prefix": "passage: "
+      }
+    },
+    "tokenizer_sha256": {
+      "bge-m3": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "multilingual-e5-small": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    }
+  },
+  "binary_sha256": "3290fa711228e56c2518461a307d875ae2b27db972f58931c84959aa77a5e1ae",
+  "script_sha256": "6e3d5c5cafc30596da81baec71510b8e0a79bf23221da19ad7eaaf4f3002cb26",
+  "caveats": [
+    "Reduced candidate pool from cited cases in 200 generation rows; NOT the official whole-corpus CLERC score.",
+    "Query is an annotated citation-analysis paragraph with exact target citation strings masked; case names and quotations may remain.",
+    "Other cited cases are distractors, not curated hard negatives; annotation omissions are possible.",
+    "Chunking is common 470-token no-overlap for both models, not BGE's native 8192 window."
+  ]
+}

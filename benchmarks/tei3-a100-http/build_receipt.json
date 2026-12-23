@@ -1,0 +1,30 @@
+{
+ "stock_source": "upstream main 56964585069318d01ddeeec9454a952a66f1d3a2 (git archive)",
+ "stock_tgz_sha256": "2b3b2f50c9549dc70f3c00311fa4f749e57f011b9b9993f2bea4c254afd41db3",
+ "patch_file_sha256": "c75a85ddec805bff69e4eebd05f72196e087d246047b69d59c863a16c133cb90",
+ "features": "http,candle-cuda,dynamic-linking",
+ "CUDA_COMPUTE_CAP": 80,
+ "cuda": "12.8 (apt cuda-nvcc-12-8)",
+ "profile": "upstream [profile.release] unchanged (fat LTO, codegen-units=1)",
+ "RUSTFLAGS": "-C target-cpu=x86-64-v3 (overrides .cargo target-cpu=native; native build hit SIGILL on A100 host)",
+ "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+ "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+ "nproc": 8,
+ "build_seconds": {
+  "stock": "2551",
+  "patch": "225"
+ },
+ "patch_applied_stat": " Cargo.lock                                   |   1 +\n backends/candle/Cargo.toml                   |   1 +\n backends/candle/build.rs                     |  19 ++\n backends/candle/kernels/segmented_mean.cu    |  34 ++++\n backends/candle/src/layers/mod.rs            |   2 +\n backends/candle/src/layers/segmented_mean.rs | 255 +++++++++++++++++++++++++++\n backends/candle/src/models/flash_bert.rs     |  13 +-\n 7 files changed, 324 insertions(+), 1 deletion(-)\n",
+ "binaries": {
+  "tei-stock": {
+   "sha256": "80121eb87a21eac0e90c4ac90f169cb937ef3ae98c1ab60cbf73347d164099a6",
+   "bytes": 278779784,
+   "ldd": "\tlibcudart.so.12 => /usr/local/cuda-12.8/lib64/libcudart.so.12 (0x00007b04c9000000)\n\tlibcuda.so.1 => not found\n\tlibcurand.so.10 => /usr/local/cuda-12.8/lib64/libcurand.so.10 (0x00007b04c0400000)\n\tlibcublas.so.12 => /usr/local/cuda-12.8/lib64/libcublas.so.12 (0x00007b04b9200000)\n\tlibcublasLt.so.12 => /usr/local/cuda-12.8/lib64/libcublasLt.so.12 (0x00007b0486e00000)\n"
+  },
+  "tei-patch": {
+   "sha256": "40cf113d6324653f72ae674852d6a135819fa4c33c5933eb48d26b9f7c31f6f2",
+   "bytes": 278790856,
+   "ldd": "\tlibcudart.so.12 => /usr/local/cuda-12.8/lib64/libcudart.so.12 (0x000079a932200000)\n\tlibcuda.so.1 => not found\n\tlibcurand.so.10 => /usr/local/cuda-12.8/lib64/libcurand.so.10 (0x000079a929600000)\n\tlibcublas.so.12 => /usr/local/cuda-12.8/lib64/libcublas.so.12 (0x000079a922400000)\n\tlibcublasLt.so.12 => /usr/local/cuda-12.8/lib64/libcublasLt.so.12 (0x000079a8f0000000)\n"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "tei-native-writer-receipt-v1",
+  "input": "/workspace/mybase-real-100k.jsonl",
+  "input_sha256": "a57114ed8ab74c07d360d218d8c62f7f07bc69d464083f4c72d14071539f9514",
+  "vectors": "/workspace/e2e/tei-bge-fp8-native-smoke-v3-deterministic/repeat-1/vectors.f16",
+  "vectors_sha256": "ac75018a88cfe7a572024102c174cdd595c2e077c548ea81e65a7db5090d527f",
+  "rowmap": "/workspace/e2e/tei-bge-fp8-native-smoke-v3-deterministic/repeat-1/rowmap.jsonl",
+  "rowmap_sha256": "d566cc8f3506c1ef5f4d872df12151d3f5762286a4ea9cd6f08f7c7daf1c8b60",
+  "rows": 1000,
+  "dimension": 1024,
+  "vector_bytes": 2048000,
+  "elapsed_seconds": 1.364324739,
+  "resumed_from_rows": 0,
+  "overflow_rows": 0
+}

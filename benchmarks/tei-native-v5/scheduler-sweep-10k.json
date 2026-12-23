@@ -1,0 +1,54 @@
+{
+  "cases": {
+    "b131072-w256": {
+      "failed_repeats": 0,
+      "median_cold_wall_seconds": 7.578914701,
+      "median_writer_seconds": 3.310309643,
+      "successful_repeats": 3
+    },
+    "b131072-w512": {
+      "failed_repeats": 0,
+      "median_cold_wall_seconds": 7.368741862,
+      "median_writer_seconds": 2.891181747,
+      "successful_repeats": 3
+    },
+    "b32768-w256": {
+      "failed_repeats": 0,
+      "median_cold_wall_seconds": 7.341757986,
+      "median_writer_seconds": 3.147149193,
+      "successful_repeats": 3
+    },
+    "b32768-w512": {
+      "failed_repeats": 0,
+      "median_cold_wall_seconds": 7.189753241,
+      "median_writer_seconds": 3.0507044150000002,
+      "successful_repeats": 3
+    },
+    "b65536-w256": {
+      "failed_repeats": 0,
+      "median_cold_wall_seconds": 7.38795343,
+      "median_writer_seconds": 3.030245838,
+      "successful_repeats": 3
+    },
+    "b65536-w512": {
+      "failed_repeats": 0,
+      "median_cold_wall_seconds": 6.846513213,
+      "median_writer_seconds": 2.872398529,
+      "successful_repeats": 3
+    },
+    "b98304-w256": {
+      "failed_repeats": 0,
+      "median_cold_wall_seconds": 7.559733471,
+      "median_writer_seconds": 3.301702495,
+      "successful_repeats": 3
+    },
+    "b98304-w512": {
+      "failed_repeats": 0,
+      "median_cold_wall_seconds": 6.84687793,
+      "median_writer_seconds": 2.80846238,
+      "successful_repeats": 3
+    }
+  },
+  "runs_sha256": "fd6a924c5368af440e4f314c9449507f77858fd0005edb82157d500e280f49e6",
+  "schema": "tei-native-scheduler-sweep-v1"
+}

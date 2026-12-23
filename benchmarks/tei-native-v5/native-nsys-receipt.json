@@ -1,0 +1,25 @@
+{
+  "artifacts": {
+    "profile.nsys-rep": {
+      "bytes": 4097700,
+      "sha256": "4ef8ea7b79862dbd7aaa802f1e3d4dd36e1539fa7b0ec17705babc315762e4b8"
+    },
+    "stats_cuda_api_sum.csv": {
+      "bytes": 2297,
+      "sha256": "7ca822b4958fbe6a8b61f1c19fc1430203e7a8348506d2168e24dde13051a1e4"
+    },
+    "stats_cuda_gpu_kern_sum.csv": {
+      "bytes": 10925,
+      "sha256": "8d627d3b3b58e102b48764fa8622955d7ef791026dbb69d38323f481a90dc89a"
+    },
+    "stats_cuda_gpu_mem_time_sum.csv": {
+      "bytes": 315,
+      "sha256": "34278bc7f2cec89e789490ebda6f553e8d0d1082a3372471aab63ed683f1b68a"
+    },
+    "stats_osrt_sum.csv": {
+      "bytes": 2470,
+      "sha256": "9a99a1c3b58f2885d1911193ce11bbc78342e5fbbe836c176423a46aa79daee6"
+    }
+  },
+  "schema": "tei-native-writer-async-nsys-v1"
+}

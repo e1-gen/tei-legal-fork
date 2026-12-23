@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "profile.nsys-rep": {
+      "bytes": 2016655,
+      "sha256": "eb4ff7261a8c107f1b1d42ab3b1742be5c689083a5d019d9f85d3ff78a24787a"
+    },
+    "profile.sqlite": {
+      "bytes": 5459968,
+      "sha256": "df5cdfcd42530a6954d6dee984b7777fe37c36efbb8efb9bbf62f216a86c2bcd"
+    },
+    "stats_cuda_api_sum.csv": {
+      "bytes": 2286,
+      "sha256": "dd5a67e5b6ee5c1c51b8c0f743516d0aa5ac57e4045fe1681cc51f0625bbae01"
+    },
+    "stats_cuda_gpu_kern_sum.csv": {
+      "bytes": 6261,
+      "sha256": "0538a3b201c29958a66a4282a61d6f3d722795c5ab3f1499758d59be2ea6099f"
+    },
+    "stats_cuda_gpu_mem_time_sum.csv": {
+      "bytes": 314,
+      "sha256": "4aa482b531c209b76b6743098d06f31408e41d8dec2941f6ce64ff9043c10935"
+    },
+    "stats_osrt_sum.csv": {
+      "bytes": 2319,
+      "sha256": "ec8058f8428f3a0a63b7f979f21b511c001e10a709366b66dbb7151e7463379e"
+    }
+  },
+  "schema": "tei-bge-fa2-cpu-profile-10k-v26"
+}

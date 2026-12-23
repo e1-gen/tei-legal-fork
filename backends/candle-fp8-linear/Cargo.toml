@@ -1,0 +1,17 @@
+[package]
+name = "candle-fp8-linear"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+
+[dependencies]
+candle = { workspace = true, features = ["_cuda"] }
+cudarc = { workspace = true, features = ["dynamic-linking"] }
+half = { workspace = true }
+
+[dev-dependencies]
+anyhow = { workspace = true }
+
+[build-dependencies]
+cc = "1"

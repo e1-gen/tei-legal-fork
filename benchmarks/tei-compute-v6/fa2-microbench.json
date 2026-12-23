@@ -1,0 +1,84 @@
+{
+  "dtype": "float16",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "profiles": [
+    {
+      "attention_tokens_per_second": 160206914.88040426,
+      "batch": 1024,
+      "estimated_24_layer_seconds": 0.00982609272,
+      "head_dim": 64,
+      "heads": 16,
+      "max_length": 96,
+      "median_milliseconds_per_layer": 0.40942053,
+      "milliseconds_per_layer": [
+        0.40160761,
+        0.40180194,
+        0.40942053,
+        0.41104293999999997,
+        0.41158708
+      ],
+      "min_length": 32,
+      "name": "short",
+      "total_tokens": 65592
+    },
+    {
+      "attention_tokens_per_second": 147657775.1574751,
+      "batch": 512,
+      "estimated_24_layer_seconds": 0.012056418960000002,
+      "head_dim": 64,
+      "heads": 16,
+      "max_length": 192,
+      "median_milliseconds_per_layer": 0.50235079,
+      "milliseconds_per_layer": [
+        0.50083454,
+        0.50192584,
+        0.50235079,
+        0.5038131,
+        0.50407494
+      ],
+      "min_length": 97,
+      "name": "medium",
+      "total_tokens": 74176
+    },
+    {
+      "attention_tokens_per_second": 132817938.55048384,
+      "batch": 256,
+      "estimated_24_layer_seconds": 0.013368796560000002,
+      "head_dim": 64,
+      "heads": 16,
+      "max_length": 384,
+      "median_milliseconds_per_layer": 0.5570331900000001,
+      "milliseconds_per_layer": [
+        0.55440734,
+        0.55485112,
+        0.5570331900000001,
+        0.5575087799999999,
+        0.57047421
+      ],
+      "min_length": 193,
+      "name": "long",
+      "total_tokens": 73984
+    },
+    {
+      "attention_tokens_per_second": 85618210.54041484,
+      "batch": 128,
+      "estimated_24_layer_seconds": 0.02068494528,
+      "head_dim": 64,
+      "heads": 16,
+      "max_length": 768,
+      "median_milliseconds_per_layer": 0.8618727199999999,
+      "milliseconds_per_layer": [
+        0.80209484,
+        0.83970157,
+        0.8618727199999999,
+        0.8748374000000001,
+        0.88378419
+      ],
+      "min_length": 385,
+      "name": "very_long",
+      "total_tokens": 73792
+    }
+  ],
+  "schema": "mybase-candle-flash-attn2-bge-microbench-v1",
+  "wall_seconds": 1.2432191559999999
+}

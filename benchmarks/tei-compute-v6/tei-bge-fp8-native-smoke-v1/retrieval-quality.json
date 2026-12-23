@@ -1,0 +1,23 @@
+{
+  "candidate": {
+    "mrr_at_10": 0.8947603174603175,
+    "ndcg_at_10": 0.913399558894549,
+    "recall_at_1": 0.85,
+    "recall_at_10": 0.97
+  },
+  "candidate_sha256": "a361fe3b59f026715e101f10ca2d2eebb34dd6de6b3fff086d7086b4a731d1e4",
+  "candidate_vs_reference_cosine_mean": 0.9943247437477112,
+  "candidate_vs_reference_cosine_min": 0.9883826971054077,
+  "candidate_vs_reference_cosine_p01": 0.9912064075469971,
+  "input_sha256": "094b09c317b45dfa4e19afe0a32291f24816b3aefa9c2013e93eb8d5c2a65eb2",
+  "queries": 500,
+  "reference": {
+    "mrr_at_10": 0.8926857142857143,
+    "ndcg_at_10": 0.9124131705583084,
+    "recall_at_1": 0.842,
+    "recall_at_10": 0.972
+  },
+  "reference_sha256": "332c4ba9c46538363ce15914ebe96b2fe34f7f651da821700566bc34cb8cb854",
+  "rows": 1000,
+  "schema": "tei-candidate-retrieval-quality-v1"
+}

@@ -1,0 +1,42 @@
+{
+  "rows_per_shard": 20014,
+  "medians_prepare_native": {
+    "txtS": 2.5816547770001748,
+    "binS": 3.452028602000087,
+    "txtL": 5.816603987000075,
+    "binL": 9.401685214000075
+  },
+  "per_repeat": [
+    {
+      "repeat": 0,
+      "textbase": 10.120607407000229,
+      "routed": 9.172225925000236,
+      "binary": 12.818299090000218
+    },
+    {
+      "repeat": 1,
+      "textbase": 8.316177510999992,
+      "routed": 9.350401455000123,
+      "binary": 12.909941010000018
+    },
+    {
+      "repeat": 2,
+      "textbase": 8.407792458000351,
+      "routed": 9.278166283000264,
+      "binary": 12.907770319000164
+    }
+  ],
+  "textbase_median": 8.407792458000351,
+  "routed_median": 9.278166283000264,
+  "binary_median": 12.907770319000164,
+  "routed_speedup_vs_textbase": 0.9061911806221195,
+  "binary_speedup_vs_textbase": 0.6513745015763202,
+  "binS_speedup_vs_txtS": 0.7478659868299984,
+  "binL_speedup_vs_txtL": 0.6186767430097058,
+  "longs_native_spread": 0.01202093839401486,
+  "min_cosine_all_runs": 0.9999994039535522,
+  "max_abs_all_runs": 0.0003642439842224121,
+  "criterion": "routed prep+native >= 1.10x vs textbase = pass; below, parity fail or longs-worse = kill",
+  "criterion_ratio": 0.9061911806221195,
+  "verdict": "KILL (ratio 0.90619)"
+}

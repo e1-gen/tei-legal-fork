@@ -1,0 +1,60 @@
+{
+  "rows": 100000,
+  "medians": {
+    "base": 25.915968177,
+    "buck": 25.836581111
+  },
+  "base_chunks_per_s": 3858.624895547926,
+  "buck_chunks_per_s": 3870.48114339806,
+  "writer_speedup_base_over_buck": 1.0030726614198269,
+  "cross_arm_min_cosine": 0.9999942779541016,
+  "same_arm_repeat_min_cosine": 0.9999942779541016,
+  "unique_vector_files": 6,
+  "all_vector_files_byte_identical": false,
+  "parity": {
+    "base-0": {
+      "min_cosine": 0.9999997019767761,
+      "mean_cosine": 1.0000000105834008,
+      "exact_rows": 100000,
+      "rows": 100000,
+      "exact_frac": 1.0
+    },
+    "base-1": {
+      "min_cosine": 0.9999942779541016,
+      "mean_cosine": 0.9999999484390021,
+      "exact_rows": 66357,
+      "rows": 100000,
+      "exact_frac": 0.66357
+    },
+    "base-2": {
+      "min_cosine": 0.9999995231628418,
+      "mean_cosine": 0.9999999494314193,
+      "exact_rows": 66909,
+      "rows": 100000,
+      "exact_frac": 0.66909
+    },
+    "buck-0": {
+      "min_cosine": 0.9999995231628418,
+      "mean_cosine": 0.9999999347430467,
+      "exact_rows": 59726,
+      "rows": 100000,
+      "exact_frac": 0.59726
+    },
+    "buck-1": {
+      "min_cosine": 0.9999988079071045,
+      "mean_cosine": 0.9999999343299866,
+      "exact_rows": 59439,
+      "rows": 100000,
+      "exact_frac": 0.59439
+    },
+    "buck-2": {
+      "min_cosine": 0.9999942779541016,
+      "mean_cosine": 0.9999999357271194,
+      "exact_rows": 60230,
+      "rows": 100000,
+      "exact_frac": 0.6023
+    }
+  },
+  "criterion": "cross-arm min cosine >= 0.999 AND median writer speedup >= 1.05x = pass; else kill",
+  "verdict": "KILL: writer speedup 1.0031x < 1.05 (base 25.916s vs buck 25.837s)"
+}

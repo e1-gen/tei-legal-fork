@@ -1,0 +1,12 @@
+{
+  "binary": "/workspace/src/text-embeddings-inference-v1.9.3-binary-f16/target-fa3/release/text-embeddings-router",
+  "binary_bytes": 52988488,
+  "binary_sha256": "2721314a93d756262aa1010393db507fe28ac0fafcbafa53f60f13bf49fe109b",
+  "elapsed_seconds": 394,
+  "ended_at_utc": "2026-08-26T04:30:11Z",
+  "flash_attention_upstream": "0251105a2fb19d2957484b7f023cd8c115286ced",
+  "schema": "mybase-tei-fa3-hopper-build-v1",
+  "scope": "BGE-M3 H100 FP16 varlen head_dim=64, FA2 fallback",
+  "started_at_utc": "2026-08-26T04:23:37Z",
+  "tei_upstream": "06670157fb6c1523482219bdb2d1660277d38088"
+}

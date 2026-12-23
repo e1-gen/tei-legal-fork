@@ -1,0 +1,47 @@
+{
+  "schema": "distill-h1-v1",
+  "train_n": 20000,
+  "eval_n": 5000,
+  "queries_n": 2000,
+  "steps": 500,
+  "student_map": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+  ],
+  "teacher": {
+    "recall_at_10": 0.8175,
+    "mrr": 0.7347251984126985
+  },
+  "student": {
+    "recall_at_10": 0.7535,
+    "mrr": 0.6478640873015874
+  },
+  "recall_at_10_loss_pp": 6.400000000000006,
+  "speed": {
+    "teacher_s": [
+      15.470363569000028,
+      15.576537163000012,
+      15.434443244000022
+    ],
+    "student_s": [
+      9.698125088000097,
+      9.765841179000063,
+      9.794037219000074
+    ],
+    "forecast": 1.5841301620045452,
+    "note": "PyTorch encode proxy on 5k eval corpus, not a TEI writer run"
+  },
+  "verdict": "KILL",
+  "proxy_limitation": "chunk->same-doc retrieval on CAP slice (no human qrels); self-match excluded; disjoint document_ids",
+  "total_seconds": 254.9
+}

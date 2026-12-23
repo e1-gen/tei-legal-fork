@@ -1,0 +1,16 @@
+{
+  "cases": {
+    "4096": {
+      "median_cold_wall_seconds": 6.288963143,
+      "median_writer_seconds": 2.554858451,
+      "successful_repeats": 3
+    },
+    "8192": {
+      "median_cold_wall_seconds": 6.321524653,
+      "median_writer_seconds": 2.526297382,
+      "successful_repeats": 3
+    }
+  },
+  "runs_sha256": "4946d749726c73bc58ff0319103023c4cf70d1569c97f7931a1228052538bf60",
+  "schema": "tei-native-lookahead-large-sweep-v1"
+}

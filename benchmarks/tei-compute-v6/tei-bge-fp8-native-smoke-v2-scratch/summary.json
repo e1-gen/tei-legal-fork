@@ -1,0 +1,33 @@
+{
+  "cold_wall_seconds": 5.643869142,
+  "quality": {
+    "dimension": 1024,
+    "finite": true,
+    "norm_max": 1.0006482601165771,
+    "norm_mean": 1.0000054836273193,
+    "norm_min": 0.9993714690208435,
+    "receipt_sha256": "f8acbc6454a650b253f613a4e0d9ce999d676abd466b7cd63a40506ca7d74644",
+    "rowmap_sha256": "d566cc8f3506c1ef5f4d872df12151d3f5762286a4ea9cd6f08f7c7daf1c8b60",
+    "rows": 1000,
+    "sample_rows": 1000,
+    "schema": "tei-native-writer-quality-v1",
+    "unique_stable_ids": 1000,
+    "vectors_sha256": "f3f69d7c742543bf406d878f3946049a24bac908ef07cd33392ee4933e256ce5"
+  },
+  "receipt": {
+    "dimension": 1024,
+    "elapsed_seconds": 1.099439076,
+    "input": "/workspace/mybase-real-100k.jsonl",
+    "input_sha256": "a57114ed8ab74c07d360d218d8c62f7f07bc69d464083f4c72d14071539f9514",
+    "overflow_rows": 0,
+    "resumed_from_rows": 0,
+    "rowmap": "/workspace/e2e/tei-bge-fp8-native-smoke-v2-scratch/rowmap.jsonl",
+    "rowmap_sha256": "d566cc8f3506c1ef5f4d872df12151d3f5762286a4ea9cd6f08f7c7daf1c8b60",
+    "rows": 1000,
+    "schema": "tei-native-writer-receipt-v1",
+    "vector_bytes": 2048000,
+    "vectors": "/workspace/e2e/tei-bge-fp8-native-smoke-v2-scratch/vectors.f16",
+    "vectors_sha256": "f3f69d7c742543bf406d878f3946049a24bac908ef07cd33392ee4933e256ce5"
+  },
+  "schema": "tei-bge-fp8-native-smoke-v2-scratch"
+}

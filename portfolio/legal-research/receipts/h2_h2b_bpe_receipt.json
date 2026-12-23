@@ -1,0 +1,38 @@
+{
+  "schema": "tei-bpe-legal-compression-receipt-v1",
+  "domain": "ECLI:NL legal decisions (rechtspraak)",
+  "hypotheses": {
+    "H2": {
+      "task_id": "TEI-14",
+      "commit": "456ea223e35327caa5c2b11f0ebe2dd2ee48f62d",
+      "setup": "BPE-32k trained on TRAIN 200 fresh ECLI:NL, evaluated on disjoint HELDOUT 200 documents",
+      "train_in_sample_reduction_pct": 56.06,
+      "heldout_reduction_pct": 48.82,
+      "gate_criterion": "pass >= 50%, kill < 45%",
+      "verdict": "CEILING / INCONCLUSIVE (48.82% inside 45-50% band)",
+      "probe_tokens": 1971,
+      "probe_unk_count": 0,
+      "citations_lossless": true,
+      "ecli_token_reduction_pct": 73.0,
+      "rare_glyph_unk_docs": 16,
+      "rare_glyph_unk_count": 59
+    },
+    "H2b": {
+      "task_id": "TEI-21",
+      "commit": "53448ce4f1bd94724ee8c4c24c657a7d9f63daba",
+      "setup": "BPE-32k trained on TRAIN 2500 fresh ECLI:NL, evaluated on disjoint HELDOUT 500 documents (57.1 MB)",
+      "train_in_sample_reduction_pct": 47.91,
+      "heldout_reduction_pct": 47.15,
+      "train_heldout_gap_pp": 0.76,
+      "gate_criterion": "pass >= 50%, kill < 45%",
+      "verdict": "CEILING / INCONCLUSIVE (47.15% confirms theoretical BPE-only ceiling ~47-48%)",
+      "probe_tokens": 2245,
+      "probe_unk_count": 0,
+      "citations_lossless": true,
+      "ecli_token_reduction_pct": 71.0,
+      "unk_docs_count": 5,
+      "unk_docs_pct": 1.0,
+      "unk_token_count": 19
+    }
+  }
+}

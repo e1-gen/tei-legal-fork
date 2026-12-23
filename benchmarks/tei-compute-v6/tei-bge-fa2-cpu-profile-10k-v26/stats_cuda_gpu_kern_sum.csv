@@ -1,0 +1,55 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+23.8,567734995,720,788520.8,654180.0,5696,10596102,1779468.0,"void flash_fwd_kernel<Flash_fwd_kernel_traits<(int)64, (int)128, (int)128, (int)4, (bool)0, (bool)0, cutlass::half_t, Flash_kernel_traits<(int)64, (int)128, (int)128, (int)4, cutlass::half_t>>, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0>(Flash_fwd_params)"
+18.5,442051605,384,1151176.1,1260616.5,99201,1403338,319479.0,nvjet_sm90_hsh_256x152_64x4_1x2_h_bz_coopA_gelubias_TNT
+18.5,441686756,696,634607.4,321010.0,60257,1127688,384338.0,nvjet_sm90_hsh_256x152_64x4_1x2_h_bz_coopA_bias_TNT
+10.8,258382258,1470,175770.2,240082.0,3296,311651,135662.9,"void layer_norm::ln_fwd_kernel<layer_norm::Kernel_traits<__half, __half, __half, __half, float, unsigned int, (unsigned int)1024, (unsigned int)1, (unsigned int)4, (unsigned int)1, (unsigned int)16, layer_norm::Kernel_traits_base<(unsigned int)1024, __half, __half, __half, __half, float, unsigned int, (unsigned int)128>>, (bool)0, (bool)0, (bool)0, (bool)1>(layer_norm::FwdParams)"
+10.2,243441578,288,845283.3,882134.0,558116,950279,114306.1,nvjet_sm90_hsh_192x208_64x4_1x2_h_bz_coopB_bias_TNT
+2.8,67906014,96,707354.3,698964.5,297890,1125767,398117.5,nvjet_sm90_hsh_128x256_64x4_2x1_v_bz_coopA_bias_TNN
+2.6,61022419,72,847533.6,859589.0,728805,929510,69561.9,nvjet_sm90_hsh_192x208_64x4_2x1_v_bz_coopB_bias_TNT
+1.7,40681712,90,452019.0,632196.0,2464,851174,354735.0,is_u32_f16
+1.6,37923071,48,790064.0,785429.5,644965,935558,127020.3,nvjet_sm90_hsh_192x192_64x4_2x1_v_bz_coopB_bias_TNN
+1.4,33222340,48,692132.1,687157.0,291010,1124392,391632.2,nvjet_sm90_hsh_256x144_64x4_1x2_h_bz_coopA_bias_TNT
+1.3,31539960,24,1314165.0,1302441.0,1244809,1395594,50725.1,nvjet_sm90_hsh_256x144_64x4_1x2_h_bz_coopA_gelubias_TNT
+1.3,31258731,24,1302447.1,1304024.5,1280808,1333673,12856.3,nvjet_sm90_hsh_128x256_64x4_2x1_v_bz_coopA_gelubias_TNN
+1.2,28785190,24,1199382.9,1227960.5,1128872,1247144,48721.5,nvjet_sm90_hsh_256x152_64x4_2x1_v_bz_coopA_gelubias_TNT
+1.0,22875378,48,476570.4,474691.0,72416,886117,407574.0,nvjet_sm90_hsh_192x192_64x4_1x2_h_bz_coopB_bias_TNN
+1.0,22822655,72,316981.3,198306.0,68129,712869,265936.0,nvjet_sm90_hsh_256x136_64x4_1x2_h_bz_coopA_bias_TNT
+0.6,13552536,30,451751.2,620244.0,1248,815973,358775.7,badd_f16
+0.1,3367093,72,46765.2,34528.0,24192,88257,24666.0,nvjet_sm90_hsh_128x224_64x4_2x1_v_bz_coopA_bias_TNT
+0.1,2643314,389,6795.2,1280.0,1152,1007559,51144.2,cast_f32_f16
+0.1,2580433,48,53759.0,53584.0,24864,88385,28943.6,nvjet_sm90_hsh_128x232_64x4_2x1_v_bz_coopA_bias_TNT
+0.1,2534419,48,52800.4,53616.0,24576,86241,27989.1,nvjet_sm90_hsh_128x216_64x4_2x1_v_bz_coopA_bias_TNT
+0.1,2509107,24,104546.1,104417.0,103681,107297,670.8,nvjet_sm90_hsh_256x136_64x4_1x2_h_bz_coopA_gelubias_TNT
+0.1,2420979,48,50437.1,50464.0,49633,51296,430.4,nvjet_sm90_hsh_192x192_64x4_1x2_h_bz_coopB_gelubias_TNN
+0.1,2391694,24,99653.9,99392.5,98913,103008,782.0,nvjet_sm90_hsh_256x144_64x4_2x1_v_bz_coopA_gelubias_TNT
+0.1,2301642,72,31967.3,19248.0,18144,58752,18662.5,nvjet_sm90_hsh_128x160_64x5_2x1_v_bz_coopA_bias_TNT
+0.1,2251855,48,46913.6,46848.5,21888,74017,24893.0,nvjet_sm90_hsh_128x200_64x5_2x1_v_bz_coopA_bias_TNT
+0.1,2190255,24,91260.6,90992.5,90529,94145,837.3,nvjet_sm90_hsh_256x136_64x4_2x1_v_bz_coopA_gelubias_TNT
+0.1,1744395,24,72683.1,72608.0,72192,74177,424.0,nvjet_sm90_hsh_192x176_64x4_1x2_h_bz_coopB_gelubias_TNT
+0.1,1616174,24,67340.6,67025.0,66369,74497,1568.4,nvjet_sm90_hsh_256x128_64x4_2x1_v_bz_coopA_bias_TNT
+0.1,1285512,48,26781.5,26592.0,13120,40608,13606.4,nvjet_sm90_hsh_128x224_64x4_4x1_v_bz_coopA_bias_TNT
+0.1,1256711,48,26181.5,26000.0,13152,40545,13051.8,nvjet_sm90_hsh_256x104_64x4_2x1_v_bz_coopA_bias_TNT
+0.1,1194729,24,49780.4,49728.0,49056,51521,455.8,nvjet_sm90_hsh_192x160_64x4_2x1_v_bz_coopB_bias_TNT
+0.0,829188,24,34549.5,34448.0,33792,35616,365.4,nvjet_sm90_hsh_384x104_64x3_2x1_v_bz_coopA_bias_TNT
+0.0,818501,48,17052.1,17024.0,9152,25345,7753.1,nvjet_sm90_hsh_64x232_64x5_2x1_v_bz_bias_TNT
+0.0,792869,48,16518.1,16448.0,9056,24608,7328.5,nvjet_sm90_hsh_128x120_64x6_1x2_h_bz_bias_TNT
+0.0,761922,48,15873.4,15520.0,8576,23777,7079.0,nvjet_sm90_hsh_128x112_64x7_1x2_h_bz_bias_TNT
+0.0,716900,24,29870.8,29888.5,29536,30304,189.4,nvjet_sm90_hsh_128x240_64x4_2x1_v_bz_coopA_gelubias_TNT
+0.0,697766,24,29073.6,29088.0,28640,29440,180.2,nvjet_sm90_hsh_128x232_64x4_2x1_v_bz_coopA_gelubias_TNT
+0.0,660870,24,27536.3,27568.0,27073,27808,179.5,nvjet_sm90_hsh_128x224_64x4_2x1_v_bz_coopA_gelubias_TNT
+0.0,562658,24,23444.1,23392.0,22944,24480,375.0,nvjet_sm90_hsh_128x192_64x5_4x2_h_bz_coopB_bias_TNN
+0.0,532420,48,11092.1,10992.0,6624,15969,4372.5,nvjet_sm90_hsh_64x104_64x10_2x1_v_bz_bias_TNT
+0.0,491906,24,20496.1,20464.0,19744,21600,385.2,nvjet_sm90_hsh_128x168_64x5_2x1_v_bz_coopA_bias_TNT
+0.0,391077,24,16294.9,16288.0,16064,16480,100.2,nvjet_sm90_hsh_128x208_64x5_2x1_v_bz_coopA_gelubias_TNT
+0.0,390113,144,2709.1,2688.0,1280,4224,1418.8,copy2d_f16
+0.0,298145,24,12422.7,12384.0,12224,12864,150.7,nvjet_sm90_hsh_128x168_64x5_4x1_v_bz_coopA_bias_TNT
+0.0,234914,48,4894.0,4976.0,4192,6816,591.6,nvjet_sm90_hsh_64x8_64x16_4x1_v_bz_bias_TNT
+0.0,218273,28,7795.5,9456.0,2720,13120,4149.7,bdiv_f16
+0.0,185921,28,6640.0,7776.0,2912,10752,3094.3,fast_sum_f16
+0.0,143105,24,5962.7,5952.0,5568,7232,358.8,nvjet_sm90_hsh_64x8_64x16_4x1_v_bz_splitK_bias_TNT
+0.0,138817,24,5784.0,5664.0,5504,6944,324.0,nvjet_sm90_hsh_64x8_64x16_4x1_v_bz_gelubias_TNT
+0.0,85825,29,2959.5,3264.0,1728,3968,745.8,"void index_select_rows_vec<__half, (int)2>(const T1 *, const unsigned int *, T1 *, unsigned int, unsigned int, unsigned int)"
+0.0,68802,28,2457.2,2864.0,1312,3552,901.2,usqr_f16
+0.0,50496,24,2104.0,2096.0,2080,2176,30.2,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __half, float, __half, (bool)0, float, __half, __half, (bool)1, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
+0.0,41088,28,1467.4,1456.0,1184,1664,110.4,usqrt_f16
+0.0,2560,2,1280.0,1280.0,1216,1344,90.5,cast_f16_f32

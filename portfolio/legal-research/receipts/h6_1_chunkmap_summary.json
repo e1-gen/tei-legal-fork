@@ -1,0 +1,55 @@
+{
+  "schema": "tei28-h6-1-summary-v1",
+  "source_rows": 10000,
+  "run_rows": 86361,
+  "order": [
+    "cold",
+    "cached",
+    "cold",
+    "cached"
+  ],
+  "cold_totals": [
+    80.25151025900004,
+    91.8885873160001
+  ],
+  "cached_totals": [
+    53.11125262900009,
+    53.29138533900016
+  ],
+  "median_cold_total": 86.07004878750007,
+  "median_cached_total": 53.201318984000125,
+  "ratio_cold_over_cached": 1.6178179494644664,
+  "median_cold_producer": 50.15121523099998,
+  "median_cached_producer": 22.79037428650014,
+  "producer_saved_s": 27.36084094449984,
+  "min_cosine": 0.9999995231628418,
+  "per_run_cosine": {
+    "cached-1": {
+      "min": 0.9999995827674866,
+      "mean": 1.0,
+      "max": 1.000000238418579
+    },
+    "cold-2": {
+      "min": 0.9999995231628418,
+      "mean": 1.0,
+      "max": 1.000000238418579
+    },
+    "cached-3": {
+      "min": 0.9999995231628418,
+      "mean": 1.0,
+      "max": 1.000000238418579
+    }
+  },
+  "map_reused": true,
+  "map_info": {
+    "map_sha256": "35f8c833f886cba74b569f95bb1a4983241074da12a9b1d5c10de9778d82a91f",
+    "map_fragments": 86361,
+    "map_bytes": 2556485
+  },
+  "cases_load_s": 1.0884724559999768,
+  "baseline_33_71_s": 33.71,
+  "vs_baseline_cold": 0.3916577308237299,
+  "vs_baseline_cached": 0.6336309069731526,
+  "verdict": "PASS",
+  "criterion": "PASS iff ratio>=1.05 AND min_cosine>=0.999 AND row-count match; else KILL"
+}

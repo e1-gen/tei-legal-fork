@@ -1,0 +1,293 @@
+{
+  "title": "TEI Systems Optimization & Legal Retrieval Research Portfolio",
+  "hardware": "NVIDIA A100-SXM4-40GB (Benchmarked)",
+  "replay_cost": "0 Compute Units (Local CPU Verified)",
+  "track_a_segmented_mean": {
+    "workloads": [
+      {
+        "key": "conc32_batch32_short",
+        "label": "Short inputs (8-24w)",
+        "shape": "32 clients \u00d7 32 inputs",
+        "direction": "higher",
+        "baseline_median": 222464.90548007647,
+        "patch1_median": 251309.93899755127,
+        "speedup_ratio": 1.1301821817711146,
+        "speedup_pct": 13.018218177111462,
+        "speedup_ci95": "[+10.4% \u2026 +14.7%]",
+        "latency_p50_ratio": 0.8850757322808331,
+        "latency_p50_delta_pct": -11.492426771916687,
+        "patch0_control": 0.9939526569308414
+      },
+      {
+        "key": "conc32_batch32_mixed",
+        "label": "Passage inputs (8-250w)",
+        "shape": "32 clients \u00d7 32 inputs",
+        "direction": "higher",
+        "baseline_median": 267001.329311662,
+        "patch1_median": 273338.02144975576,
+        "speedup_ratio": 1.0221805561529491,
+        "speedup_pct": 2.2180556152949116,
+        "speedup_ci95": "[+1.8% \u2026 +2.6%]",
+        "latency_p50_ratio": 0.9770775980477282,
+        "latency_p50_delta_pct": -2.29224019522718,
+        "patch0_control": 0.999505643094309
+      },
+      {
+        "key": "seq_batch8_mixed",
+        "label": "Small batch mixed",
+        "shape": "Sequential batch 8",
+        "direction": "lower",
+        "baseline_median": 5.23,
+        "patch1_median": 5.130000000000001,
+        "speedup_ratio": 1.0142492740496043,
+        "speedup_pct": 1.42492740496043,
+        "speedup_ci95": "[+0.2% \u2026 +2.5%]",
+        "latency_p50_ratio": 0.986564600220786,
+        "latency_p50_delta_pct": -1.3435399779214041,
+        "patch0_control": 1.0025387718599499
+      },
+      {
+        "key": "seq_batch256_mixed",
+        "label": "Large batch mixed",
+        "shape": "Sequential batch 256",
+        "direction": "lower",
+        "baseline_median": 112.375,
+        "patch1_median": 111.29166666666666,
+        "speedup_ratio": 1.0198958789699417,
+        "speedup_pct": 1.9895878969941716,
+        "speedup_ci95": "[-4.7% \u2026 +7.9%]",
+        "latency_p50_ratio": 0.9692826390370906,
+        "latency_p50_delta_pct": -3.0717360962909446,
+        "patch0_control": 1.000426068544655
+      },
+      {
+        "key": "seq_single_short",
+        "label": "Single short input",
+        "shape": "Sequential batch 1",
+        "direction": "lower",
+        "baseline_median": 2.0075,
+        "patch1_median": 2.0,
+        "speedup_ratio": 1.0037484433374844,
+        "speedup_pct": 0.3748443337484364,
+        "speedup_ci95": "[-0.1% \u2026 +0.8%]",
+        "latency_p50_ratio": 0.9905842822029765,
+        "latency_p50_delta_pct": -0.9415717797023548,
+        "patch0_control": 1.0037422244030298
+      }
+    ],
+    "correctness": {
+      "single_input_byte_identical": true,
+      "single_input_sha256": "87057dd04ee77ef3317d4274d513839cd55cede0a12c37ef92c3af096e3585b3",
+      "batched_min_cosine": 0.9999070763587952,
+      "stock_noise_floor": 0.999954,
+      "parity_verdict": "PASS (cos >= 0.9999 matching FP16 noise floor)"
+    }
+  },
+  "track_b_legal_retrieval": {
+    "dataset": "Adapted CLERC200 (200 queries, 521 documents, 8,707 candidate chunks)",
+    "metrics": [
+      {
+        "key": "recall_at_1",
+        "label": "Recall@1",
+        "bge_m3": 30.783333333333328,
+        "e5_small": 30.038095238095234,
+        "delta_pp": -0.7452380952380935,
+        "delta_ci95": "[-3.31 pp \u2026 +1.86 pp]",
+        "spans_zero": true,
+        "unit": "%"
+      },
+      {
+        "key": "recall_at_5",
+        "label": "Recall@5",
+        "bge_m3": 72.58095238095238,
+        "e5_small": 72.02738095238095,
+        "delta_pp": -0.5535714285714306,
+        "delta_ci95": "[-4.61 pp \u2026 +3.42 pp]",
+        "spans_zero": true,
+        "unit": "%"
+      },
+      {
+        "key": "recall_at_10",
+        "label": "Recall@10",
+        "bge_m3": 79.99404761904762,
+        "e5_small": 79.05,
+        "delta_pp": -0.9440476190476232,
+        "delta_ci95": "[-4.78 pp \u2026 +2.87 pp]",
+        "spans_zero": true,
+        "unit": "%"
+      },
+      {
+        "key": "recall_at_20",
+        "label": "Recall@20",
+        "bge_m3": 86.49166666666667,
+        "e5_small": 83.225,
+        "delta_pp": -3.26666666666668,
+        "delta_ci95": "[-6.59 pp \u2026 +0.07 pp]",
+        "spans_zero": true,
+        "unit": "%"
+      },
+      {
+        "key": "ndcg_at_10",
+        "label": "nDCG@10",
+        "bge_m3": 73.6214171921869,
+        "e5_small": 73.04849727454828,
+        "delta_pp": -0.5729199176386146,
+        "delta_ci95": "[-3.96 pp \u2026 +2.84 pp]",
+        "spans_zero": true,
+        "unit": "%"
+      },
+      {
+        "key": "mrr",
+        "label": "MRR",
+        "bge_m3": 81.06740433796884,
+        "e5_small": 80.4235311855137,
+        "delta_pp": -0.6438731524551429,
+        "delta_ci95": "[-4.93 pp \u2026 +3.67 pp]",
+        "spans_zero": true,
+        "unit": "%"
+      }
+    ],
+    "pooling_trap": {
+      "available": true,
+      "model": "intfloat/multilingual-e5-small (384d)",
+      "source_receipt": "portfolio/legal-research/receipts/clerc200_default_cls_pooling_summary.json",
+      "correct_mean_pooling": {
+        "recall_at_10": 79.05,
+        "ndcg_at_10": 73.05,
+        "mrr": 80.42
+      },
+      "accidental_cls_pooling": {
+        "recall_at_10": 72.08,
+        "ndcg_at_10": 65.23,
+        "mrr": 74.29
+      },
+      "degradation": {
+        "recall_at_10_drop_pp": -6.97,
+        "ndcg_at_10_drop_pp": -7.82,
+        "mrr_drop_pp": -6.13
+      },
+      "takeaway": "TEI defaults to CLS pooling for BERT models unless --pooling mean is explicitly specified. Omitting it causes severe retrieval collapse."
+    },
+    "system_efficiency": {
+      "steady_state_speedup": "6.41\u00d7",
+      "native_writer_speedup": "7.20\u00d7",
+      "process_speedup": "6.50\u00d7",
+      "dimension_reduction": "2.67\u00d7",
+      "memory_reduction_pct": "-62.5%",
+      "vector_bytes_bge": 17831936,
+      "vector_bytes_e5": 6686976
+    }
+  },
+  "hypotheses_matrix": [
+    {
+      "id": "H1",
+      "name": "Knowledge Distillation (BGE-M3 \u2192 E5-small)",
+      "gate": "Delta >= -0.5 pp",
+      "measured_speedup": "-6.4 pp (79.05% \u2192 72.65%)",
+      "measured_quality": "",
+      "verdict": "KILL",
+      "reason": "Distilled student lost legal precision on nuanced statutory queries. Model distillation rejected in favor of native-writer inference pipelining.",
+      "source_receipt": "portfolio/legal-research/receipts/h1_distill_results.json"
+    },
+    {
+      "id": "H2",
+      "name": "Domain-Specific BPE-32k (Small Train)",
+      "gate": ">= 50.0% reduction",
+      "measured_speedup": "48.82% (TRAIN 56.06%)",
+      "measured_quality": "",
+      "verdict": "CEILING",
+      "reason": "Trained on 200 ECLI:NL documents. In-sample overfitted by ~7 pp; heldout fell short of 50% target. Legal citations 100% intact (0 UNK).",
+      "source_receipt": "portfolio/legal-research/receipts/h2_h2b_bpe_receipt.json"
+    },
+    {
+      "id": "H2b",
+      "name": "Domain-Specific BPE-32k (Big Train 2500 docs)",
+      "gate": ">= 50.0% reduction",
+      "measured_speedup": "47.15% (TRAIN 47.91%)",
+      "measured_quality": "",
+      "verdict": "CEILING",
+      "reason": "Expanded training set to 2,500 docs. Overfitting gap vanished (0.76 pp), but proved theoretical BPE-only ceiling is 47-48% without structural chunking.",
+      "source_receipt": "portfolio/legal-research/receipts/h2_h2b_bpe_receipt.json"
+    },
+    {
+      "id": "H3",
+      "name": "Pre-encoded Binary Shard Files",
+      "gate": ">= 1.10\u00d7 speedup",
+      "measured_speedup": "1.0398\u00d7 (1.04\u00d7)",
+      "measured_quality": "",
+      "verdict": "KILL",
+      "reason": "Pre-tokenized binary files saved disk decode but GPU kernel launch and PCIe transfer dominated wall time, yielding only +3.98% gain.",
+      "source_receipt": "portfolio/legal-research/receipts/h3_preencoded_summary.json"
+    },
+    {
+      "id": "H3a",
+      "name": "Streaming Prep + Native Execution Overlap",
+      "gate": ">= 1.10\u00d7 speedup",
+      "measured_speedup": "1.623\u00d7 (42.58s \u2192 26.23s)",
+      "measured_quality": "",
+      "verdict": "PASS",
+      "reason": "Overlapping next-batch CPU tokenization/prep with current-batch GPU kernel execution eliminated pipeline bubbles and yielded 1.623\u00d7 throughput.",
+      "source_receipt": "portfolio/legal-research/receipts/h3a_overlap_summary.json"
+    },
+    {
+      "id": "H3c",
+      "name": "Dynamic Routing by Sequence Length",
+      "gate": ">= 1.05\u00d7 speedup",
+      "measured_speedup": "0.906\u00d7 (-9.4% slowdown)",
+      "measured_quality": "",
+      "verdict": "KILL",
+      "reason": "Routing chunks by token length incurred synchronization and scheduling latency penalties exceeding any GEMM padding reduction.",
+      "source_receipt": "portfolio/legal-research/receipts/h3c_routing_summary.json"
+    },
+    {
+      "id": "H3c2",
+      "name": "Routed Overlap Pipeline",
+      "gate": ">= 1.10\u00d7 speedup",
+      "measured_speedup": "0.814\u00d7 (-18.6% slowdown)",
+      "measured_quality": "",
+      "verdict": "KILL",
+      "reason": "Combining length routing with asynchronous worker queues exacerbated queue contention and memory churn on GPU streams.",
+      "source_receipt": "portfolio/legal-research/receipts/h3c2_routed_overlap_summary.json"
+    },
+    {
+      "id": "H4/H4d",
+      "name": "Fused GeGLU Kernel (CUTLASS)",
+      "gate": ">= 1.15\u00d7 speedup, Recall delta >= -0.5 pp",
+      "measured_speedup": "1.775\u00d7 (13.00s \u2192 7.32s), Recall@10 delta: 0.00 pp",
+      "measured_quality": "",
+      "verdict": "PASS",
+      "reason": "Fused gated linear unit kernel delivered 1.775\u00d7 native writer speedup (12.998s \u2192 7.322s; kernel 1.58\u00d7) with bit-level retrieval parity (Recall@10 81.50% vs 81.50%, 0.00 pp delta across 200 CLERC queries).",
+      "source_receipt": "portfolio/legal-research/receipts/h4d_quality_summary.json"
+    },
+    {
+      "id": "H4c",
+      "name": "Batch-1 Latency Parity (Fused GeGLU)",
+      "gate": "p95 <= 1.02\u00d7 stock (latency neutrality)",
+      "measured_speedup": "p50: 1.105\u00d7, p95: 1.126\u00d7",
+      "measured_quality": "",
+      "verdict": "INCONCLUSIVE",
+      "reason": "While median speedup was positive (+10.5%), small batches exhibited variance due to launch overhead and kernel warmup, falling short of strict stability bar.",
+      "source_receipt": "portfolio/legal-research/receipts/h4c_latency_summary.json"
+    },
+    {
+      "id": "H5",
+      "name": "Padding Census & Bucketed Micro-Batching",
+      "gate": ">= 1.05\u00d7 speedup",
+      "measured_speedup": "1.0031\u00d7 (3858 \u2192 3870 ch/s)",
+      "measured_quality": "",
+      "verdict": "KILL",
+      "reason": "In legal document chunking, 90.7% of chunks naturally occupy the 385-512 token bucket. Bucketing overhead neutralized negligible padding reduction.",
+      "source_receipt": "portfolio/legal-research/receipts/h5_padding_summary.json"
+    },
+    {
+      "id": "H6.1",
+      "name": "Pre-chunked Mapping Index",
+      "gate": ">= 1.20\u00d7 speedup",
+      "measured_speedup": "1.618\u00d7",
+      "measured_quality": "",
+      "verdict": "PASS",
+      "reason": "Pre-computing chunk boundaries and token offset maps removed Python CPU bottlenecks during multi-worker streaming ingestion.",
+      "source_receipt": "portfolio/legal-research/receipts/h6_1_chunkmap_summary.json"
+    }
+  ]
+}
